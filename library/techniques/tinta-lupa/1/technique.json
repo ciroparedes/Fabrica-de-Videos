@@ -1,0 +1,16 @@
+{
+  "id": "tinta-lupa",
+  "version": 1,
+  "origin": "bundled",
+  "name": "Tinta y movimiento de Lupa",
+  "summary": "Cuerpos articulados, rastros por tiempo absoluto, ampliación en vivo de una misma escena, cotas animadas y sombras de semitono recortadas con Skia en Python.",
+  "styles": [
+    "lupa"
+  ],
+  "files": {
+    "README.md": "179d8dc7a7986b42135458c30dcad60963000fe205a9ac111c467b0415aa8bab",
+    "tinta.py": "02d4d57534102571089fa32ae37a68ef8cf171c6c952b3977d203b63d291eac1"
+  },
+  "sourceHash": "02d4d57534102571089fa32ae37a68ef8cf171c6c952b3977d203b63d291eac1",
+  "sha256": "d5e77b5a6dcc024011b7baf1430126a51f446f954ce90c1dd1fc28462d3180fa"
+}

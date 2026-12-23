@@ -1,0 +1,9 @@
+{
+  "schemaVersion": "style-motion-profile-2",
+  "styleId": "obsidian-fable",
+  "physics": {
+    "inertia": "El impulso, la resistencia y la recuperación revelan el peso de cada material.",
+    "contact": "La luz, el movimiento y la resonancia responden al mismo contacto.",
+    "depth": "La perspectiva y las oclusiones hacen visible la relación entre cuerpos."
+  }
+}

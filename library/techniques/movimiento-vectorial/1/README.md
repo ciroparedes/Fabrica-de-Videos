@@ -1,0 +1,11 @@
+# Movimiento vectorial · v1
+
+Para animación Canvas en Node y escenas precalculadas. En un archivo `creative/graphics/*.cjs`, importa `require('../techniques/movimiento-vectorial/1/movimiento.cjs')`. Ejecuta desde la raíz del episodio. Usa solo las funciones que necesites.
+
+- `curve(f, claves)` interpola cualquier número de canales por Hermite acotado. Cada clave es `[cuadro, valor1, valor2, ...]` en orden estrictamente creciente. Antes y después conserva el extremo correspondiente.
+- `camera(ctx, [x, y, zoom, giro], dibujar, centro)` encuadra el punto del mundo en el centro elegido. Zoom por defecto 1, giro en radianes y centro en [540, 960]. Puedes pasar el resultado de `curve` directamente. Tanto cámara como `layer(ctx, dibujar)` aíslan transformaciones en callbacks síncronos que reciben el contexto.
+- `glow(ctx, x, y, radio, '#RRGGBB', intensidad, escalaVertical)` ilumina por trama. Intensidad y escala vertical por defecto 1.
+- `bounce([vx, vy], [nx, ny], restitucion)` devuelve la velocidad tras chocar contra una superficie fija sin fricción. La normal apunta hacia el objeto. Si ya se aleja, mantiene su velocidad.
+- `frameAt(ms)` y `msAt(f)` redondean al cuadro o milisegundo más cercano a 30 fps. Lee la duración de `source.durationMs` de `data/voice-clock.json` y las palabras de `data/alignment.json` si existe o del reloj en su ausencia.
+- `impact(id, f, a, b, tolerancia)` crea un evento de editorial.json. Calcula el contacto una vez, mueve la imagen en ese cuadro y ancla la pista con `startMs: {$event: id}`. Si conoces la geometría, a y b son los dos puntos reales de las superficies en un espacio común. La tolerancia predeterminada es 0,05. Sin geometría omite ambos.
+- `await render({createCanvas, file, durationMs}, (ctx, f, ms) => {...})` genera la base MP4 muda H.264 a 30 fps. Usa `const {createCanvas} = require('../../../../../packages/postproduccion/node_modules/@napi-rs/canvas')` desde `creative/graphics` en la instalación estándar. Dibuja cada cuadro completo en coordenadas de 1080 × 1920. Para ensayos admite `width: 540` y un intervalo de cuadros absolutos `from` incluido, `to` excluido. En la entrega utiliza la duración completa, un archivo nuevo en assets/ y el campo `video` del montaje. El coordinador añade el presentador y mezcla el audio.

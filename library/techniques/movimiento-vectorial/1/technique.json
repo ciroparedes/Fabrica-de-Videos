@@ -1,0 +1,17 @@
+{
+  "id": "movimiento-vectorial",
+  "version": 1,
+  "origin": "bundled",
+  "name": "Movimiento vectorial",
+  "summary": "Canvas en Node y FFmpeg. Interpola cámara y canales, dibuja luz, calcula rebotes, sincroniza impactos con audio y renderiza MP4 desde la duración de voz.",
+  "styles": [
+    "dada",
+    "obsidian-fable"
+  ],
+  "files": {
+    "README.md": "0c4a9465abb0b901b8f744ac742ed3808dd66659d2730851cff65c41fd15cce8",
+    "movimiento.cjs": "32fe3cbf5bfddfbc8b2ce91e0679e5a19c51a810344bf6343071e2fd4304209f"
+  },
+  "sourceHash": "3e8dd85ca6933ef84b23479830ce9b6fd75635f131df27d1c603edf37be7842a",
+  "sha256": "4e83c0c92732c1bd39b7b3c84b0896ceda732295abdeaa8e634668e72a951f6d"
+}

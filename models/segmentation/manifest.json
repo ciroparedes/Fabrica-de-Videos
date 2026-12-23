@@ -1,0 +1,14 @@
+{
+  "backend": "sam2.1",
+  "model": "hiera_tiny",
+  "config": "configs/sam2.1/sam2.1_hiera_t.yaml",
+  "sourceCommit": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+  "sourceArchive": "https://github.com/facebookresearch/sam2/archive/2b90b9f5ceec907a1c18123530e92e794ad901a4.zip",
+  "checkpointUrl": "https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_tiny.pt",
+  "checkpointFile": "sam2.1_hiera_tiny.pt",
+  "bytes": 156008466,
+  "sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69",
+  "license": "Apache-2.0",
+  "licenseFile": "library/licenses/SAM2-Apache-2.0.txt",
+  "cudaExtension": false
+}

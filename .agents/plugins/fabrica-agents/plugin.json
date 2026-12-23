@@ -1,0 +1,7 @@
+{
+  "name": "fabrica-agents",
+  "displayName": "Fábrica de Videos",
+  "version": "3.0.0",
+  "description": "Guion, dirección audiovisual y crítica independiente para Codex.",
+  "logo": "assets/logo.svg"
+}

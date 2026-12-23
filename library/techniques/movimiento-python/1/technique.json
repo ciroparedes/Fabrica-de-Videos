@@ -1,0 +1,20 @@
+{
+  "id": "movimiento-python",
+  "version": 1,
+  "origin": "bundled",
+  "name": "Movimiento y sonido en Python",
+  "summary": "Trayectorias, respuesta al contacto, perspectiva y síntesis de golpes vinculados al reloj en Python sin dependencias.",
+  "styles": [
+    "dada",
+    "obsidian-fable",
+    "relieve",
+    "free",
+    "reference"
+  ],
+  "files": {
+    "README.md": "90bab7585ea15582ea4350548b32e253f7e567e79ac087b464d16f19502692c3",
+    "movimiento.py": "8bc5c7e2d2ff3c744c155658f91bf93a7421279f4d9a36c1c8f04d28dc31f949"
+  },
+  "sourceHash": "8bc5c7e2d2ff3c744c155658f91bf93a7421279f4d9a36c1c8f04d28dc31f949",
+  "sha256": "64be7a7537b8bbb2f414d20f3ef24b1698db41e34fdd411d2d0fe29658584205"
+}

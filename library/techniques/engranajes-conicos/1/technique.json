@@ -1,0 +1,14 @@
+{
+  "id": "engranajes-conicos",
+  "version": 1,
+  "origin": "episode",
+  "name": "Engranajes cónicos",
+  "summary": "Traza dos coronas a 90 grados con evolvente esférica y calcula el contacto de sus flancos durante el giro 1:1.",
+  "styles": [],
+  "files": {
+    "README.md": "1c2c5ee25d29d2119ef292510e32bbb0f3268b8f88916408081d05443d5723a4",
+    "conicos.hpp": "aef03445a774004bf58bdf75cafcc24fa8eb2a7c5536c8ddf651340055d004b7"
+  },
+  "sourceHash": "9a9267f201078dff80812ffa7262ae3d8fb6ae59b392d0408bdec8219124ebb4",
+  "sha256": "f12b72d60e70175c6e74b14a18241a781bd28c08def1ef7e88f15da98bd90581"
+}

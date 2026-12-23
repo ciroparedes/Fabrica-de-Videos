@@ -1,0 +1,13 @@
+node_modules/
+.runtime/
+.models/
+episodes/
+work/
+__pycache__/
+.studio.lock
+
+library/reference-assets/
+.DS_Store
+.env
+.env.*
+*.log

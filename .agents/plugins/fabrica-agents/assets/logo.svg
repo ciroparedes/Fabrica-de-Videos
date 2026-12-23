@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Fábrica de Videos">
+  <rect x="12" y="12" width="104" height="104" rx="16" fill="#F3ECDD" stroke="#16130F" stroke-width="5"/>
+  <path d="M24 44 L104 34 L101 22 L21 32 Z" fill="#16130F"/>
+  <path d="M36 30 L48 28.5 L44 41.5 L32 43 Z" fill="#D3261C"/>
+  <path d="M62 26.8 L74 25.3 L70 38.3 L58 39.8 Z" fill="#F3ECDD"/>
+  <path d="M88 23.6 L99 22.2 L95 35.2 L84 36.6 Z" fill="#D3261C"/>
+  <rect x="24" y="48" width="80" height="54" rx="6" fill="#16130F"/>
+  <rect x="30" y="54" width="8" height="8" rx="1.5" fill="#F3ECDD"/>
+  <rect x="30" y="68" width="8" height="8" rx="1.5" fill="#F3ECDD"/>
+  <rect x="30" y="82" width="8" height="8" rx="1.5" fill="#F3ECDD"/>
+  <rect x="90" y="54" width="8" height="8" rx="1.5" fill="#F3ECDD"/>
+  <rect x="90" y="68" width="8" height="8" rx="1.5" fill="#F3ECDD"/>
+  <rect x="90" y="82" width="8" height="8" rx="1.5" fill="#F3ECDD"/>
+  <polygon points="56,61 56,89 80,75" fill="#D3261C"/>
+</svg>

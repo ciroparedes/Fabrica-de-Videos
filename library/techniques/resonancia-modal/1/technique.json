@@ -1,0 +1,16 @@
+{
+  "id": "resonancia-modal",
+  "version": 1,
+  "origin": "creative",
+  "name": "Resonancia modal",
+  "summary": "Sintetiza el transitorio y los modos amortiguados de un material. Permite leer la envolvente del mismo PCM para animar su vibración y exportar WAV estéreo.",
+  "styles": [
+    "obsidian-fable"
+  ],
+  "files": {
+    "README.md": "f4fe1ce9dbf4fba2bb970b70d90f6ffb84997efae7222ed3534222010cba1d5d",
+    "resonancia.cjs": "16095ce955e4bf1fe1ed02e499ac825094da404da0a20c3474ccad7ea88c26f8"
+  },
+  "sourceHash": "ade4baa046ffa17a481ca2ac32c77f7e8ca25beaedafb0f2532aa67d0d8dadd8",
+  "sha256": "2a4b0c29b0993f56f3f657388a2ebfb8866dcd33d157a7c1ab6ed78bd97c6020"
+}

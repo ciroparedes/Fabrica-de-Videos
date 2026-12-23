@@ -1,0 +1,2021 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <meta name="text-scale" content="scale">
+  <title>Fábrica de Videos — AI Video Studio</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/factory-canvas/factory-canvas.css">
+</head>
+<body>
+  <div class="app-root">
+
+    <!-- ==================================================================== -->
+    <!-- 1. PANTALLA INICIAL DE PROYECTOS                                     -->
+    <!-- ==================================================================== -->
+    <div id="projects-home-view" class="projects-home-view">
+      <header class="home-topbar">
+        <div class="home-topbar-inner">
+          <div class="home-topbar-left">
+            <button type="button" id="home-brand-btn" class="brand-cluster brand-cluster-btn" aria-label="Ir a Producciones">
+              <div class="brand-logo" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M4 5.5A1.5 1.5 0 0 1 6.3 4.2l12.4 6.5a1.5 1.5 0 0 1 0 2.6L6.3 19.8A1.5 1.5 0 0 1 4 18.5v-13Z"/>
+                </svg>
+              </div>
+              <span class="brand-name">AI Video Studio</span>
+            </button>
+
+            <nav id="home-primary-nav" class="home-primary-nav" aria-label="Navegación principal">
+              <button type="button" id="home-nav-productions" class="home-nav-item" data-home-view="productions" aria-current="page">
+                <span>Producciones</span>
+              </button>
+              <button type="button" id="home-nav-radar" class="home-nav-item" data-home-view="radar">
+                <span>Radar $0</span>
+                <span id="editorial-tab-radar-count" class="home-nav-count">0</span>
+              </button>
+              <button type="button" id="home-open-editorial-btn" class="home-nav-item" data-home-view="editorial">
+                <span>Editorial</span>
+                <span id="editorial-tab-registry-count" class="home-nav-count">0</span>
+              </button>
+              <button type="button" id="home-nav-visual" class="home-nav-item" data-home-view="visual">
+                <span>Sistema Visual</span>
+                <span id="visual-system-nav-count" class="home-nav-count">6</span>
+              </button>
+            </nav>
+          </div>
+
+          <div class="home-actions">
+            <button type="button" id="home-return-workspace-btn" class="btn btn-ghost btn-sm" hidden>
+              ← Volver al proyecto
+            </button>
+            <button type="button" id="home-theme-toggle-btn" class="btn-icon theme-toggle-btn" data-theme-toggle title="Cambiar tema">
+              <span class="theme-opt theme-opt-to-light">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+                </svg>
+                <span class="visually-hidden">Cambiar a tema claro</span>
+              </span>
+              <span class="theme-opt theme-opt-to-dark">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                </svg>
+                <span class="visually-hidden">Cambiar a tema oscuro</span>
+              </span>
+            </button>
+            <button type="button" id="home-open-settings-btn" class="btn-icon home-settings-trigger" data-home-view="settings" aria-label="Configuración" title="Configuración">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>
+              </svg>
+            </button>
+            <button type="button" id="btn-new-project-top" class="btn btn-primary btn-sm">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+              </svg>
+              <span>Nuevo proyecto</span>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="home-toast-slot">
+        <p id="editorial-dialog-feedback" class="toast-msg" role="status" aria-live="polite" hidden></p>
+      </div>
+
+      <main id="home-main" class="home-body" aria-labelledby="projects-title">
+        <div class="home-projects-toolbar">
+          <div class="home-projects-heading">
+            <h1 id="projects-title">Producciones</h1>
+            <span id="projects-count-badge" class="home-count-caption">0 proyectos</span>
+          </div>
+          <div class="home-projects-filters">
+            <search class="search-box">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input
+                type="search"
+                id="projects-search-input"
+                placeholder="Buscar producción..."
+                aria-label="Buscar producción"
+              >
+            </search>
+
+            <select id="projects-sort-select" class="select-control select-compact" aria-label="Ordenar producciones">
+              <option value="recent">Recientes</option>
+              <option value="oldest">Más antiguos</option>
+              <option value="name_asc">Nombre (A–Z)</option>
+              <option value="name_desc">Nombre (Z–A)</option>
+              <option value="status">Avance</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="home-status-bar">
+          <div
+            id="home-status-tablist"
+            class="doc-tablist home-status-tablist"
+            role="tablist"
+            focusgroup="tablist nomemory"
+            aria-label="Filtrar producciones por estado"
+          >
+            <button type="button" role="tab" class="doc-tab" data-home-filter="all" aria-selected="true" tabindex="0" focusgroupstart>
+              <span>Todos</span>
+              <span id="home-count-all" class="doc-tab-meta">0</span>
+            </button>
+            <button type="button" role="tab" class="doc-tab" data-home-filter="active" aria-selected="false" tabindex="-1">
+              <span>En curso</span>
+              <span id="home-count-active" class="doc-tab-meta">0</span>
+            </button>
+            <button type="button" role="tab" class="doc-tab" data-home-filter="done" aria-selected="false" tabindex="-1">
+              <span>Finalizados</span>
+              <span id="home-count-done" class="doc-tab-meta">0</span>
+            </button>
+            <button type="button" role="tab" class="doc-tab" data-home-filter="draft" aria-selected="false" tabindex="-1">
+              <span>Borradores</span>
+              <span id="home-count-draft" class="doc-tab-meta">0</span>
+            </button>
+          </div>
+          <span id="home-summary-inline" class="home-summary-inline"></span>
+        </div>
+
+        <div id="projects-empty-state" class="empty-state-card" hidden>
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="6" y="2" width="12" height="20" rx="2.5"/>
+              <path d="m10.5 9.5 4.5 2.5-4.5 2.5v-5Z"/>
+            </svg>
+          </div>
+          <h2 id="projects-empty-title" class="empty-state-title">Sin producciones activas</h2>
+          <p id="projects-empty-desc" class="empty-state-desc">
+            Crea tu primera producción o elige una idea del Radar editorial.
+          </p>
+          <div class="empty-state-actions">
+            <button type="button" id="btn-new-project-empty" class="btn btn-primary btn-sm">
+              + Crear proyecto
+            </button>
+            <button type="button" id="home-radar-open-all-btn" class="btn btn-ghost btn-sm">
+              Explorar Radar $0 →
+            </button>
+          </div>
+        </div>
+
+        <section class="home-projects-deck" aria-label="Lista de producciones">
+          <div id="home-deck-columns" class="home-deck-columns" aria-hidden="true" hidden>
+            <span>Producción</span>
+            <span>Avance (0 → 6)</span>
+            <span>Métricas</span>
+            <span class="home-deck-col-right">Acciones</span>
+          </div>
+          <div id="projects-grid" class="projects-grid projects-slate-list" role="list"></div>
+        </section>
+      </main>
+
+      <!-- VISTA COMPLETA NATIVA: RADAR $0 POR CATEGORÍAS TEMÁTICAS -->
+      <main id="home-radar-view" class="home-body home-section-view" aria-labelledby="radar-page-title" hidden>
+        <div class="home-section-head">
+          <div class="home-section-title-group">
+            <div class="home-projects-heading">
+              <h1 id="radar-page-title">Radar $0</h1>
+              <span id="editorial-radar-badge" class="meta-tag">Sin escanear</span>
+            </div>
+            <p id="editorial-radar-meta" class="radar-meta-inline">27 canales YouTube RSS + Hacker News + GitHub + Google News EN/ZH ($0).</p>
+          </div>
+          <div class="radar-explorer-controls">
+            <search class="search-box radar-search-box">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+              </svg>
+              <input
+                type="search"
+                id="editorial-radar-search-input"
+                placeholder="Filtrar tema o canal..."
+                aria-label="Filtrar señales del radar"
+              >
+            </search>
+            <select id="editorial-radar-source-filter" class="select-control select-compact" aria-label="Filtrar radar por fuente">
+              <option value="all">Todas las fuentes</option>
+              <option value="youtube">YouTube</option>
+              <option value="hacker_news">Hacker News</option>
+              <option value="github_trending">GitHub</option>
+              <option value="google_news">Google News</option>
+            </select>
+            <select id="editorial-radar-lang-filter" class="select-control select-compact" aria-label="Filtrar radar por idioma">
+              <option value="all">EN + ZH</option>
+              <option value="en">Solo EN</option>
+              <option value="zh">Solo ZH</option>
+            </select>
+            <button type="button" id="editorial-radar-refresh-btn" class="btn btn-primary btn-sm radar-scan-cta">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 12 19 5"/><circle cx="12" cy="12" r="2"/>
+              </svg>
+              <span>Escanear radar</span>
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="editorial-radar-categories"
+          class="radar-category-strip"
+          role="tablist"
+          focusgroup="tablist nomemory"
+          aria-label="Filtrar Radar por categoría temática"
+        ></div>
+
+        <div id="editorial-radar-policy-bar" class="radar-policy-bar" aria-label="Filtro editorial IA y exclusiones">
+          <div class="radar-policy-left">
+            <span class="radar-policy-tag">✦ 100% IA y Tech</span>
+            <span class="radar-policy-label">Excluidos:</span>
+            <div id="editorial-radar-exclusions-list" class="radar-exclusions-list"></div>
+          </div>
+          <form id="editorial-radar-exclusion-form" class="radar-exclusion-form">
+            <input
+              type="text"
+              id="editorial-radar-exclusion-input"
+              class="radar-exclusion-input"
+              placeholder="Excluir tema (ej: cowork)"
+              aria-label="Agregar tema excluido del Radar"
+              autocomplete="off"
+            >
+            <button type="submit" class="btn btn-ghost btn-xs">Excluir</button>
+          </form>
+        </div>
+
+        <div id="editorial-radar-list" class="radar-explorer-feed" aria-live="polite"></div>
+      </main>
+
+      <!-- VISTA COMPLETA NATIVA: CENTRO EDITORIAL (REGISTRO ANTI-REPETICIÓN Y BIBLIA DE ESTILO) -->
+      <main id="home-editorial-view" class="home-body home-section-view" aria-labelledby="editorial-page-title" hidden>
+        <div class="home-section-head">
+          <div class="home-section-title-group">
+            <div class="home-projects-heading">
+              <h1 id="editorial-page-title">Centro Editorial</h1>
+              <span id="editorial-topics-count" class="home-count-caption">0 temas</span>
+            </div>
+            <p class="radar-meta-inline">Consulta el historial de temas y ajusta cómo narra Ciro los guiones nuevos.</p>
+          </div>
+          <div class="editorial-dialog-actions">
+            <button type="button" id="editorial-sync-btn" class="btn btn-secondary btn-sm">Sincronizar historial</button>
+          </div>
+        </div>
+
+        <div class="home-status-bar editorial-subtabs-bar">
+          <div
+            id="editorial-dialog-tablist"
+            class="doc-tablist"
+            role="tablist"
+            focusgroup="tablist nomemory"
+            aria-label="Secciones del Centro Editorial"
+          >
+            <button type="button" role="tab" id="ed-tab-registry" class="doc-tab" data-editorial-tab="registry" aria-selected="true" tabindex="0" focusgroupstart>
+              <span>Registro y Pilares</span>
+            </button>
+            <button type="button" role="tab" id="ed-tab-style" class="doc-tab" data-editorial-tab="style" aria-selected="false" tabindex="-1">
+              <span>Biblia de Estilo</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="editorial-page-panels">
+          <div id="ed-panel-registry" class="editorial-tabpanel" role="tabpanel" aria-labelledby="ed-tab-registry">
+            <div class="editorial-page-panel-inner">
+              <div class="editorial-dialog-toolbar">
+                <div id="editorial-pillars-strip" class="editorial-pillars-strip" aria-label="Balance de pilares temáticos"></div>
+                <select id="editorial-pillar-filter" class="select-control select-compact" aria-label="Filtrar temas por pilar">
+                  <option value="all">Todos los pilares</option>
+                </select>
+              </div>
+              <ul id="editorial-topics-list" class="editorial-topics-list" role="list"></ul>
+            </div>
+          </div>
+
+          <div id="ed-panel-style" class="editorial-tabpanel" role="tabpanel" aria-labelledby="ed-tab-style" hidden="until-found">
+            <div class="editorial-page-panel-inner">
+              <div class="card-bar">
+                <span class="meta-text" id="editorial-style-help">La personalidad de Ciro se aplica al crear un guion, incluso sin presentador. Los episodios iniciados conservan su perfil y los guiones literales se respetan íntegramente.</span>
+                <button type="button" id="editorial-save-style-btn" class="btn btn-primary btn-sm">Guardar personalidad</button>
+              </div>
+              <textarea
+                id="editorial-style-textarea"
+                class="code-textarea editorial-style-textarea"
+                rows="20"
+                aria-label="Personalidad narrativa de Ciro"
+                aria-describedby="editorial-style-help"
+              ></textarea>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <!-- VISTA COMPLETA NATIVA: SISTEMA VISUAL (ANCLAS 1080×1920, PRIMITIVAS SDK Y SUPERFICIES) -->
+      <main id="home-visual-view" class="home-body home-section-view" aria-labelledby="visual-page-title" hidden>
+        <div class="home-section-head">
+          <div class="home-section-title-group">
+            <div class="home-projects-heading">
+              <h1 id="visual-page-title">Sistema Visual</h1>
+              <span id="visual-system-summary-badge" class="home-count-caption">Estilos disponibles</span>
+            </div>
+            <p class="radar-meta-inline">Identidades audiovisuales · Usa un estilo guardado, una referencia o dirección libre desde el chat.</p>
+          </div>
+          <div class="editorial-dialog-actions">
+            <button type="button" id="visual-system-refresh-btn" class="btn btn-secondary btn-sm">Actualizar catálogo</button>
+          </div>
+        </div>
+
+        <section id="visual-style-switcher-bar" class="visual-style-bar" aria-label="Selector de estilo visual activo"></section>
+
+        <section class="editorial-page-panel-inner" style="overflow:auto">
+          <form id="save-episode-style" class="visual-style-bar">
+            <input required name="episode" placeholder="ID del episodio" aria-label="Episodio de origen">
+            <input required name="id" placeholder="ID del estilo" aria-label="Identificador del estilo" pattern="[a-z0-9][a-z0-9-]{0,48}">
+            <label><input type="checkbox" name="replace"> Crear nueva versión</label>
+            <label><input type="checkbox" name="draft"> Guardar borrador</label>
+            <button class="btn btn-primary btn-sm">Guardar estilo del episodio</button>
+            <output aria-live="polite"></output>
+          </form>
+          <div id="style-content"></div>
+        </section>
+      </main>
+
+      <!-- VISTA COMPLETA NATIVA: CONFIGURACIÓN CENTRALIZADA (ESTILO ANTIGRAVITY) -->
+      <main id="home-settings-view" class="home-body home-section-view settings-view" aria-labelledby="settings-page-title" hidden>
+        <div class="settings-shell">
+          <aside class="settings-sidebar" aria-label="Categorías de configuración">
+            <h1 id="settings-page-title" class="settings-sidebar-title">Configuración</h1>
+            <nav id="settings-category-nav" class="settings-nav" aria-label="Secciones de configuración">
+              <button type="button" class="settings-nav-btn" data-settings-section="appearance" aria-describedby="settings-appearance-status" aria-current="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+                </svg>
+                <span>Apariencia y estilo</span>
+                <span id="settings-appearance-dot" class="settings-dot" aria-hidden="true" hidden></span>
+              </button>
+              <button type="button" class="settings-nav-btn" data-settings-section="apis" aria-describedby="settings-apis-status">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m15.5 7.5 2.3 2.3a1 1 0 0 0 1.4 0l2.1-2.1a1 1 0 0 0 0-1.4L19 4"/><path d="m21 2-9.6 9.6"/><circle cx="7.5" cy="15.5" r="5.5"/>
+                </svg>
+                <span>APIs y Conexiones</span>
+                <span id="settings-apis-dot" class="settings-dot" aria-hidden="true" hidden></span>
+              </button>
+              <button type="button" class="settings-nav-btn" data-settings-section="flow" aria-describedby="settings-flow-status">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="2" y="4" width="20" height="16" rx="2"/><path d="m10 9 5 3-5 3V9Z"/>
+                </svg>
+                <span>Google Flow</span>
+                <span id="settings-flow-dot" class="settings-dot" aria-hidden="true" hidden></span>
+              </button>
+              <button type="button" class="settings-nav-btn" data-settings-section="tiktok" aria-describedby="settings-tiktok-status">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 3h3c.3 3 2 4.6 5 5v3a9 9 0 0 1-5-1.6V16a6.5 6.5 0 1 1-7-6.5V13a3 3 0 1 0 4 3Z"/>
+                </svg>
+                <span>TikTok</span>
+                <span id="settings-tiktok-dot" class="settings-dot" aria-hidden="true" hidden></span>
+              </button>
+              <button type="button" class="settings-nav-btn" data-settings-section="voices" aria-describedby="settings-voices-status">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                </svg>
+                <span>Voces clonadas</span>
+                <span id="settings-voices-dot" class="settings-dot" aria-hidden="true" hidden></span>
+              </button>
+              <button type="button" class="settings-nav-btn" data-settings-section="system" aria-describedby="settings-system-status">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>
+                </svg>
+                <span>Sistema y Caché</span>
+                <span id="settings-system-dot" class="settings-dot" aria-hidden="true" hidden></span>
+              </button>
+            </nav>
+          </aside>
+
+          <div class="settings-content">
+            <!-- 1. APARIENCIA -->
+            <section id="settings-sec-appearance" class="settings-section" data-settings-panel="appearance" aria-labelledby="settings-head-appearance">
+              <header class="settings-section-head">
+                <div class="settings-heading">
+                  <h2 id="settings-head-appearance">Apariencia y estilo</h2>
+                  <span id="settings-appearance-status" class="meta-tag settings-status" role="status" aria-atomic="true">Consultando…</span>
+                </div>
+              </header>
+
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <span class="settings-row-label">Tema del estudio</span>
+                  <span id="settings-theme-resolved-note" class="settings-row-sub">Sigue el sistema operativo</span>
+                </div>
+                <div id="settings-theme-radios" class="settings-segmented" role="radiogroup" aria-label="Tema del estudio">
+                  <label class="settings-seg-opt">
+                    <input type="radio" name="studio-theme-pref" value="system" checked>
+                    <span>Sistema</span>
+                  </label>
+                  <label class="settings-seg-opt">
+                    <input type="radio" name="studio-theme-pref" value="light">
+                    <span>Claro</span>
+                  </label>
+                  <label class="settings-seg-opt">
+                    <input type="radio" name="studio-theme-pref" value="dark">
+                    <span>Oscuro</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <span class="settings-row-label">Vista al abrir proyectos</span>
+                  <span class="settings-row-sub">Modo predeterminado del espacio de trabajo</span>
+                </div>
+                <div id="settings-default-view-radios" class="settings-segmented" role="radiogroup" aria-label="Vista predeterminada de proyecto">
+                  <label class="settings-seg-opt">
+                    <input type="radio" name="studio-default-view" value="bento" checked>
+                    <span>Bento</span>
+                  </label>
+                  <label class="settings-seg-opt">
+                    <input type="radio" name="studio-default-view" value="factory">
+                    <span>Fábrica 2.5D</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="settings-row settings-row-stack">
+                <div class="settings-row-info">
+                  <span class="settings-row-label" id="settings-style-title">Estilo de video predeterminado</span>
+                  <span class="settings-row-sub" id="settings-style-note">Elige una imagen para definir el estilo de tus próximos videos.</span>
+                </div>
+                <fieldset id="settings-style-group" aria-labelledby="settings-style-title" aria-describedby="settings-style-note" disabled><div id="settings-default-style"></div></fieldset>
+                <span class="settings-row-sub" id="settings-style-feedback" role="status"></span>
+              </div>
+            </section>
+
+            <!-- 2. APIS Y CONEXIONES -->
+            <section id="settings-sec-apis" class="settings-section" data-settings-panel="apis" aria-labelledby="settings-head-apis" hidden>
+              <header class="settings-section-head">
+                <div class="settings-heading">
+                  <h2 id="settings-head-apis">APIs y Conexiones</h2>
+                  <span id="settings-apis-status" class="meta-tag settings-status" role="status" aria-atomic="true">Consultando…</span>
+                </div>
+                <p>Las claves se guardan en este equipo. Puedes comprobarlas sin generar contenido.</p>
+              </header>
+
+              <div class="settings-row settings-row-stack">
+                <div class="settings-row-top">
+                  <div class="settings-row-info">
+                    <div class="settings-heading">
+                      <span class="settings-row-label">Gemini API</span>
+                      <span id="settings-gemini-status" class="meta-tag settings-status" role="status">Consultando…</span>
+                    </div>
+                    <span class="settings-row-sub">Voz de Ciro y análisis de videos del Radar.</span>
+                    <span id="gemini-checked" class="settings-row-sub" hidden></span>
+                  </div>
+                  <div class="settings-actions">
+                    <button type="button" id="gemini-verify" class="btn btn-secondary btn-xs" aria-label="Verificar Gemini API" hidden>Verificar</button>
+                    <button type="button" id="gemini-edit" class="btn btn-secondary btn-xs" aria-controls="gemini-key-form" aria-expanded="false" hidden>Cambiar clave</button>
+                  </div>
+                </div>
+                <form id="gemini-key-form" class="settings-key-form" hidden>
+                  <label for="api-key-input" class="field-label">Nueva clave de Gemini API</label>
+                  <div class="key-row">
+                    <input type="password" id="api-key-input" placeholder="Pega la nueva clave" autocomplete="off" spellcheck="false" required>
+                    <button type="button" id="toggle-key-btn" class="btn btn-secondary btn-xs" aria-controls="api-key-input" aria-pressed="false">Mostrar</button>
+                  </div>
+                  <div class="settings-actions">
+                    <button type="button" id="gemini-cancel" class="btn btn-secondary btn-xs">Cancelar</button>
+                    <button type="submit" id="settings-gemini-save-btn" class="btn btn-primary btn-xs">Verificar y guardar</button>
+                  </div>
+                </form>
+                <p id="gemini-feedback" class="toast-msg" role="status" hidden></p>
+              </div>
+
+              <div class="settings-row settings-row-stack">
+                <div class="settings-row-top">
+                  <div class="settings-row-info">
+                    <div class="settings-heading">
+                      <span class="settings-row-label">YouTube Data API v3</span>
+                      <span id="editorial-yt-key-status" class="meta-tag settings-status" role="status">Consultando…</span>
+                    </div>
+                    <span class="settings-row-sub">Opcional. Añade duración y estadísticas al Radar.</span>
+                    <span id="youtube-checked" class="settings-row-sub" hidden></span>
+                  </div>
+                  <div class="settings-actions">
+                    <button type="button" id="youtube-verify" class="btn btn-secondary btn-xs" aria-label="Verificar YouTube Data API v3" hidden>Verificar</button>
+                    <button type="button" id="youtube-edit" class="btn btn-secondary btn-xs" aria-controls="youtube-key-form" aria-expanded="false" hidden>Cambiar clave</button>
+                  </div>
+                </div>
+                <form id="youtube-key-form" class="settings-key-form" hidden>
+                  <label for="editorial-yt-key-input" class="field-label">Nueva clave de YouTube Data API v3</label>
+                  <div class="key-row">
+                    <input type="password" id="editorial-yt-key-input" placeholder="Pega la nueva clave" autocomplete="off" spellcheck="false" required>
+                    <button type="button" id="toggle-youtube-key-btn" class="btn btn-secondary btn-xs" aria-controls="editorial-yt-key-input" aria-pressed="false">Mostrar</button>
+                  </div>
+                  <div class="settings-actions">
+                    <button type="button" id="youtube-cancel" class="btn btn-secondary btn-xs">Cancelar</button>
+                    <button type="submit" id="editorial-yt-key-save-btn" class="btn btn-primary btn-xs">Verificar y guardar</button>
+                  </div>
+                </form>
+                <p id="youtube-feedback" class="toast-msg" role="status" hidden></p>
+              </div>
+            </section>
+
+            <!-- 3. GOOGLE FLOW -->
+            <section id="settings-sec-flow" class="settings-section" data-settings-panel="flow" aria-labelledby="settings-head-flow" hidden>
+              <header class="settings-section-head settings-row-top">
+                <h2 id="settings-head-flow">Google Flow</h2>
+                <button type="button" id="settings-flow-add-btn" class="btn btn-secondary btn-xs" aria-controls="settings-flow-add-form" aria-expanded="false" hidden>+ Agregar cuenta</button>
+              </header>
+
+              <form id="settings-flow-add-form" class="settings-row settings-row-stack" hidden>
+                <label for="settings-flow-new-email" class="settings-row-label">Correo de la nueva cuenta de Google</label>
+                <input id="settings-flow-new-email" type="email" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="demo2@example.com" required>
+                <span class="settings-row-sub">Tendrá su propia sesión de Chrome y quedará solo para pruebas. Configura el mismo personaje <code>@personaje_ciro</code> en esa cuenta.</span>
+                <div class="settings-actions">
+                  <button type="button" id="settings-flow-add-cancel" class="btn btn-secondary btn-xs">Cancelar</button>
+                  <button type="submit" id="settings-flow-add-save" class="btn btn-primary btn-xs">Agregar cuenta</button>
+                </div>
+              </form>
+              <div id="settings-flow-manager" class="settings-row settings-row-stack" hidden>
+                <div class="settings-row-info">
+                  <span class="settings-row-label" id="settings-flow-accounts-label">Elige una cuenta para gestionarla</span>
+                  <span class="settings-row-sub" id="settings-flow-balance-note">El saldo se actualiza al generar videos en Flow o al verificar la sesión.</span>
+                </div>
+                <div id="settings-flow-accounts" role="radiogroup" aria-labelledby="settings-flow-accounts-label" aria-describedby="settings-flow-balance-note"></div>
+                <div id="settings-flow-actions" class="settings-row-top">
+                  <label class="settings-row-label">
+                    <input type="checkbox" id="settings-flow-backup" aria-describedby="settings-flow-policy">
+                    Usar como respaldo
+                  </label>
+                  <div class="settings-actions">
+                    <button type="button" id="settings-flow-default-btn" class="btn btn-secondary btn-xs">Hacer predeterminada</button>
+                    <button type="button" id="settings-flow-remove-btn" class="btn btn-secondary btn-xs" aria-haspopup="dialog" hidden>Quitar cuenta</button>
+                  </div>
+                </div>
+                <span id="settings-flow-policy" class="settings-row-sub">Los proyectos nuevos usan la predeterminada. El respaldo solo se activa ante un fallo técnico local previo al envío. Si Google bloquea la solicitud, los envíos se detienen.</span>
+                <details class="settings-row-sub">
+                  <summary>Cómo probar solo con esta cuenta</summary>
+                  Pide la prueba en el chat indicando el correo de esta cuenta o copia <code id="settings-flow-test-option"></code>. La prueba usará solo esta cuenta, incluso si falla.
+                </details>
+              </div>
+              <p id="settings-flow-feedback" class="toast-msg" role="status" hidden></p>
+
+              <div class="settings-row settings-flow-session">
+                <div class="settings-row-info">
+                  <div class="settings-heading">
+                    <span class="settings-row-label">Sesión seleccionada</span>
+                    <span id="settings-flow-status" class="meta-tag settings-status" role="status" aria-atomic="true">Consultando…</span>
+                  </div>
+                  <span id="settings-flow-meta" class="settings-row-sub"></span>
+                </div>
+                <button type="button" id="settings-flow-inspect-btn" class="btn btn-secondary" title="Comprueba el acceso y consulta el saldo sin generar videos" hidden>Verificar sesión y saldo</button>
+                <button type="button" id="settings-flow-login-btn" class="btn btn-primary" hidden>Iniciar sesión</button>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <span class="settings-row-label">Cuenta de Google</span>
+                  <span id="settings-flow-email" class="settings-row-sub">—</span>
+                </div>
+                <span id="settings-flow-account" class="settings-check">Pendiente</span>
+              </div>
+
+              <div class="settings-row">
+                <span class="settings-row-label">Editor de Flow</span>
+                <span id="settings-flow-editor" class="settings-check">Pendiente</span>
+              </div>
+
+              <div class="settings-row">
+                <span class="settings-row-label">Personaje <code>@personaje_ciro</code></span>
+                <span id="settings-flow-ciro" class="settings-check">Pendiente</span>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <span class="settings-row-label">Selección de Ciro en el editor</span>
+                  <span class="settings-row-sub" id="settings-flow-binding-detail">Comprueba que Flow puede usar el personaje sin generar un video.</span>
+                </div>
+                <span id="settings-flow-binding" class="settings-check">Pendiente</span>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <span class="settings-row-label">Ajustes de generación</span>
+                  <span class="settings-row-sub" id="settings-flow-config-detail">Verifica la sesión para consultar los ajustes.</span>
+                </div>
+                <span class="settings-check" id="settings-flow-config">Pendientes</span>
+              </div>
+
+              <div class="settings-row" id="settings-flow-pause" hidden>
+                <div class="settings-row-info">
+                  <span class="settings-row-label">Nuevos envíos a Flow</span>
+                  <span id="settings-flow-cooldown" class="settings-row-sub" role="status"></span>
+                </div>
+              </div>
+            </section>
+
+            <!-- 4. TIKTOK -->
+            <section id="settings-sec-tiktok" class="settings-section" data-settings-panel="tiktok" aria-labelledby="settings-head-tiktok" hidden>
+              <header class="settings-section-head">
+                <div class="settings-heading">
+                  <h2 id="settings-head-tiktok">TikTok</h2>
+                  <span id="settings-tiktok-status" class="meta-tag settings-status" role="status">Consultando…</span>
+                </div>
+              </header>
+              <div class="settings-row settings-row-stack">
+                <div class="settings-row-top">
+                  <div class="settings-row-info">
+                    <span class="settings-row-label">Cuentas de TikTok</span>
+                    <span class="settings-row-sub" id="settings-tiktok-detail">Cada cuenta utiliza su propia sesión en Chrome.</span>
+                  </div>
+                  <button type="button" id="settings-tiktok-add" class="btn btn-primary btn-xs" disabled>+ Conectar cuenta</button>
+                </div>
+                <span id="settings-tiktok-feedback" class="settings-row-sub" role="status" aria-live="polite" hidden></span>
+              </div>
+              <div id="settings-tiktok-accounts" aria-label="Sesiones de TikTok"></div>
+            </section>
+
+            <!-- 5. VOCES DE CIRO -->
+            <section id="settings-sec-voices" class="settings-section" data-settings-panel="voices" aria-labelledby="settings-head-voices" hidden>
+              <header class="settings-section-head">
+                <div class="settings-heading">
+                  <h2 id="settings-head-voices">Voces clonadas</h2>
+                  <span id="settings-voices-status" class="meta-tag settings-status" role="status" aria-atomic="true">Consultando…</span>
+                </div>
+                <p id="settings-voices-meta">Consultando los tonos guardados…</p>
+              </header>
+
+              <div class="settings-row settings-row-stack">
+                <div class="settings-row-top">
+                  <span class="settings-row-label">Tonos registrados</span>
+                  <div class="settings-actions">
+                    <button type="button" id="sync-voices-btn" class="btn btn-secondary btn-xs">Verificar en Gemini</button>
+                    <button type="button" id="manage-voices-btn" class="btn btn-secondary btn-xs" aria-expanded="false" aria-controls="clone-form">Gestionar tonos</button>
+                  </div>
+                </div>
+                <ul id="voices-manager-list" class="compact-list" role="list"></ul>
+                <div class="settings-row-top">
+                  <span class="settings-row-label">Consentimiento anterior (no se reutiliza)</span>
+                  <span id="settings-consent-status" class="settings-check">Consultando…</span>
+                </div>
+                <p id="settings-voice-feedback" class="toast-msg" role="status" hidden></p>
+              </div>
+
+              <form id="clone-form" class="settings-row settings-row-stack" hidden>
+                <span class="settings-row-label">Agregar voz o actualizar un tono de Ciro</span>
+                <div class="grid-2col">
+                  <div class="field">
+                    <label for="voice-register-key" class="field-label">Registro vocal</label>
+                    <select id="voice-register-key" class="select-control select-compact">
+                      <option value="" selected>Nueva voz independiente</option>
+                      <option value="normal">1. Normal (Voz Ciro — Normal)</option>
+                      <option value="susurrando">2. Susurrando (Voz Ciro — Susurrando)</option>
+                      <option value="triste">3. Triste / Llorando (Voz Ciro — Triste)</option>
+                      <option value="alegre">4. Alegre / Entusiasta (Voz Ciro — Alegre)</option>
+                      <option value="riendo">5. Riendo (Voz Ciro — Riendo)</option>
+                      <option value="gritando">6. Gritando / Cólera (Voz Ciro — Gritando)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="voice-display-name" class="field-label">Nombre</label>
+                    <input type="text" id="voice-display-name" placeholder="Nombre de la voz" maxlength="80" required>
+                  </div>
+                </div>
+
+                <p>Graba dos archivos de la misma persona adulta con el mismo micrófono, sin música ni eco. Elige «Nueva voz independiente» para conservar los tonos de Ciro. Los demás registros reemplazan el tono elegido.</p>
+                <div class="grid-2col">
+                  <div class="upload-tile" id="source-dropzone">
+                    <div class="tile-top">
+                      <span class="field-label">Muestra (10–30 s)</span>
+                      <span id="source-badge" class="meta-tag">Requerido</span>
+                    </div>
+                    <p>Texto libre. Ejemplo de Ciro</p>
+                    <p>Hoy vamos a analizar cómo la inteligencia artificial está transformando por completo la creación de contenido digital. Cuando comparamos la velocidad de respuesta, la precisión de los datos y el costo operativo, la diferencia frente a los métodos tradicionales es evidente. ¿Qué significa esto para tus próximos proyectos? Que ahora puedes construir sistemas mucho más rápidos, probar nuevas ideas en minutos y escalar resultados reales con total claridad.</p>
+                    <input type="file" id="source-audio-input" accept=".wav,.m4a,.mp3,.mp4,audio/*" class="visually-hidden">
+                    <label for="source-audio-input" class="btn btn-secondary btn-xs">Elegir audio</label>
+                    <span id="source-file-meta" class="meta-text">WAV 24 kHz auto</span>
+                    <audio id="source-preview" controls preload="metadata" hidden></audio>
+                  </div>
+
+                  <div class="upload-tile" id="consent-dropzone">
+                    <div class="tile-top">
+                      <span class="field-label">Consentimiento</span>
+                      <span id="consent-badge" class="meta-tag">Requerido</span>
+                    </div>
+                    <p>Lee exactamente esta frase</p>
+                    <p>Soy el propietario de esta voz y doy mi consentimiento para que Google la utilice para crear un modelo de voz sintética.</p>
+                    <input type="file" id="consent-audio-input" accept=".wav,.m4a,.mp3,.mp4,audio/*" class="visually-hidden">
+                    <label for="consent-audio-input" class="btn btn-secondary btn-xs">Elegir audio</label>
+                    <span id="consent-file-meta" class="meta-text">Necesario para registrar un tono</span>
+                    <audio id="consent-preview" controls preload="metadata" hidden></audio>
+                  </div>
+                </div>
+
+                <div class="bar-title-group">
+                  <button type="submit" id="clone-submit-btn" class="btn btn-primary btn-xs">
+                    Validar y registrar en Gemini
+                  </button>
+                </div>
+                <p class="meta-text">Al registrar, se envían ambos audios a Gemini para verificar la frase y el hablante. Si acepta, se guarda el perfil en Gemini y los archivos en este equipo.</p>
+                <p id="clone-feedback" class="toast-msg" role="status" aria-live="polite" hidden></p>
+              </form>
+            </section>
+
+            <!-- 6. SISTEMA Y CACHÉ -->
+            <section id="settings-sec-system" class="settings-section" data-settings-panel="system" aria-labelledby="settings-head-system" hidden>
+              <header class="settings-section-head">
+                <div class="settings-heading">
+                  <h2 id="settings-head-system">Sistema y Caché</h2>
+                  <span id="settings-system-status" class="meta-tag settings-status" role="status" aria-atomic="true">Consultando…</span>
+                </div>
+                <p>Preferencias de producción, carpetas locales y archivos temporales.</p>
+              </header>
+
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <label class="settings-row-label" for="settings-reasoning">Razonamiento de Astra</label>
+                  <span class="settings-row-sub" id="settings-reasoning-note">Se aplica a todas las etapas al iniciar o reanudar una producción. Un nivel más alto puede consumir más tokens.</span>
+                  <span class="settings-row-sub" id="settings-reasoning-feedback" role="status"></span>
+                </div>
+                <select class="select-control select-compact" id="settings-reasoning" aria-describedby="settings-reasoning-note" disabled>
+                  <option value="low">Bajo</option>
+                  <option value="medium">Medio</option>
+                  <option value="high">Alto</option>
+                  <option value="xhigh">Extra alto</option>
+                  <option value="max">Máximo</option>
+                  <option value="ultra">Ultra</option>
+                  <option value="persistent">Persistente</option>
+                </select>
+              </div>
+
+              <div class="settings-row">
+                <div class="settings-row-info">
+                  <span class="settings-row-label">Caché de segmentos TTS</span>
+                  <span id="settings-cache-meta" class="settings-row-sub">Consultando archivos temporales…</span>
+                </div>
+                <button type="button" id="clear-cache-btn" class="btn btn-secondary btn-xs" hidden>Limpiar caché</button>
+              </div>
+
+
+              <div class="settings-row settings-row-stack">
+                <span class="settings-row-label">Rutas locales</span>
+                <dl id="settings-paths-list" class="settings-paths-dl"></dl>
+              </div>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <!-- ==================================================================== -->
+    <!-- 2. BENTO MODULAR AI STUDIO (16% PIPELINE · 29% COLA · 55% DERECHA)   -->
+    <!-- ==================================================================== -->
+    <div id="project-workspace-view" class="workspace-view" hidden>
+
+      <!-- CABECERA SUPERIOR LIMPIA DE UNA SOLA LÍNEA -->
+      <header class="workspace-topbar">
+        <div class="topbar-left">
+          <div class="brand-cluster">
+            <div class="brand-logo" aria-hidden="true">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M4 5.5A1.5 1.5 0 0 1 6.3 4.2l12.4 6.5a1.5 1.5 0 0 1 0 2.6L6.3 19.8A1.5 1.5 0 0 1 4 18.5v-13Z"/>
+              </svg>
+            </div>
+            <span class="brand-name topbar-brand-text">AI Video Studio</span>
+          </div>
+
+          <span class="topbar-vsep" aria-hidden="true"></span>
+
+          <button type="button" id="btn-back-to-projects" class="btn btn-ghost btn-xs topbar-back-btn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m15 18-6-6 6-6"/>
+            </svg>
+            <span class="back-btn-label">Proyectos</span>
+          </button>
+
+          <div class="topbar-project-title-row">
+            <span id="ws-project-name" class="visually-hidden">Proyecto</span>
+            <select id="ws-quick-project-switcher" class="project-switcher-inline" aria-label="Proyecto activo">
+              <option value="">Proyecto...</option>
+            </select>
+            <button type="button" id="ws-rename-project-btn" class="btn-icon-inline" aria-label="Renombrar proyecto activo">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="topbar-right">
+          <div id="global-activity-pill" class="global-activity-pill" role="status" aria-live="polite" hidden>
+            <span class="spinner-ring" aria-hidden="true"></span>
+            <span id="global-activity-label">Procesando...</span>
+            <strong id="global-activity-pct" class="global-activity-pct"></strong>
+          </div>
+
+          <span class="topbar-capsule topbar-spec-pill">
+            <span>TikTok 9:16</span>
+            <span class="subrow-sep" aria-hidden="true">·</span>
+            <span id="ws-voice-summary-label">Voz Ciro 1.0x</span>
+            <span class="subrow-sep" aria-hidden="true">·</span>
+            <span id="ws-save-status" aria-live="polite">✓ Guardado</span>
+          </span>
+
+          <span class="topbar-capsule">
+            <span class="topbar-capsule-muted">Tiempo:</span>
+            <strong id="ws-total-time-pill">0.0s</strong>
+          </span>
+
+          <span id="ws-stage-progress-pill" class="visually-hidden">0%</span>
+          <progress id="ws-overall-progress-bar" class="studio-progress visually-hidden" max="100" value="0" aria-label="Progreso general del proyecto"></progress>
+
+          <div id="workspace-view-mode-switch" class="view-mode-switch" role="group" aria-label="Modo de vista del proyecto">
+            <button type="button" id="ws-view-bento-btn" class="view-mode-btn is-active" data-view-mode="bento" aria-pressed="true">
+              Bento
+            </button>
+            <button type="button" id="ws-view-factory-btn" class="view-mode-btn" data-view-mode="factory" aria-pressed="false">
+              Fábrica 2.5D
+            </button>
+          </div>
+
+          <button type="button" id="topbar-render-cta-btn" class="btn btn-primary btn-sm">
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M6 4.5a1.5 1.5 0 0 1 2.28-1.28l12 7.5a1.5 1.5 0 0 1 0 2.56l-12 7.5A1.5 1.5 0 0 1 6 19.5v-15Z"/>
+            </svg>
+            <span>Renderizar</span>
+          </button>
+
+          <button type="button" id="ws-theme-toggle-btn" class="btn-icon theme-toggle-btn" data-theme-toggle title="Cambiar tema">
+            <span class="theme-opt theme-opt-to-light">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/>
+              </svg>
+              <span class="visually-hidden">Cambiar a tema claro</span>
+            </span>
+            <span class="theme-opt theme-opt-to-dark">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+              </svg>
+              <span class="visually-hidden">Cambiar a tema oscuro</span>
+            </span>
+          </button>
+          <button type="button" id="ws-open-settings-btn" class="btn-icon home-settings-trigger" aria-label="Configuración" title="Configuración">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12.22 2h-.44a2 2 0 0 0-2 2v.18a2 2 0 0 1-1 1.73l-.43.25a2 2 0 0 1-2 0l-.15-.08a2 2 0 0 0-2.73.73l-.22.38a2 2 0 0 0 .73 2.73l.15.1a2 2 0 0 1 1 1.72v.51a2 2 0 0 1-1 1.74l-.15.09a2 2 0 0 0-.73 2.73l.22.38a2 2 0 0 0 2.73.73l.15-.08a2 2 0 0 1 2 0l.43.25a2 2 0 0 1 1 1.73V20a2 2 0 0 0 2 2h.44a2 2 0 0 0 2-2v-.18a2 2 0 0 1 1-1.73l.43-.25a2 2 0 0 1 2 0l.15.08a2 2 0 0 0 2.73-.73l.22-.39a2 2 0 0 0-.73-2.73l-.15-.08a2 2 0 0 1-1-1.74v-.5a2 2 0 0 1 1-1.74l.15-.09a2 2 0 0 0 .73-2.73l-.22-.38a2 2 0 0 0-2.73-.73l-.15.08a2 2 0 0 1-2 0l-.43-.25a2 2 0 0 1-1-1.73V4a2 2 0 0 0-2-2z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- ARQUITECTURA LIMPIA DE 2 ZONAS: 22% BARRA UNIFICADA (PIPELINE + ESCENAS + TIEMPO) · 78% GRAN BENTO DERECHO -->
+      <div id="studio-bento-grid" class="studio-workspace-grid">
+
+        <!-- ================================================================ -->
+        <!-- COLUMNA IZQUIERDA UNIFICADA (~22%): PIPELINE + ESCENAS + TIEMPO  -->
+        <!-- ================================================================ -->
+        <aside class="studio-left-column" aria-label="Pipeline, escenas y tiempo del proyecto">
+          <div class="studio-card pipeline-rail-card">
+            <h2 class="studio-card-title">Pipeline</h2>
+
+            <div
+              id="studio-stage-tablist"
+              class="stage-rail-list"
+              role="tablist"
+              aria-orientation="vertical"
+              aria-label="Pipeline de producción"
+            >
+              <button
+                type="button"
+                role="tab"
+                class="stage-rail-tab stage-rail-tab-stage0"
+                id="wf-step-investigacion"
+                data-ws-nav="investigacion"
+                data-stage="research"
+                data-stage-key="research"
+                data-stage-state="pending"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <span class="wf-pill-label">0. Investigación</span>
+                <span class="wf-pill-num" id="stage-dot-investigacion" aria-hidden="true"></span>
+                <span class="visually-hidden" id="wf-time-investigacion">—</span>
+                <span class="visually-hidden" id="stage-meta-investigacion"></span>
+                <span class="visually-hidden" id="stage-time-investigacion" hidden></span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                class="stage-rail-tab is-active"
+                id="wf-step-textos"
+                data-ws-nav="textos"
+                data-stage="voice"
+                data-stage-key="voice"
+                data-stage-state="active"
+                aria-selected="true"
+                tabindex="0"
+              >
+                <span class="wf-pill-label">1. Voz</span>
+                <span class="wf-pill-num" id="stage-dot-textos" aria-hidden="true">●</span>
+                <span class="visually-hidden" id="wf-time-textos">—</span>
+                <span class="visually-hidden" id="stage-meta-textos"></span>
+                <span class="visually-hidden" id="stage-time-textos" hidden></span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                class="stage-rail-tab"
+                id="wf-step-historia"
+                data-ws-nav="historia"
+                data-stage="direction"
+                data-stage-key="direction"
+                data-stage-state="pending"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <span class="wf-pill-label">2. Dirección</span>
+                <span class="wf-pill-num" id="stage-dot-historia" aria-hidden="true"></span>
+                <span class="visually-hidden" id="wf-time-historia">—</span>
+                <span class="visually-hidden" id="stage-meta-historia"></span>
+                <span class="visually-hidden" id="stage-time-historia" hidden></span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                class="stage-rail-tab"
+                id="wf-step-flow"
+                data-ws-nav="flow"
+                data-stage="flow"
+                data-stage-key="flow"
+                data-stage-state="pending"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <span class="wf-pill-label">3. Ciro · Flow</span>
+                <span class="wf-pill-num" id="stage-dot-flow" aria-hidden="true"></span>
+                <span class="visually-hidden" id="wf-time-flow">—</span>
+                <span class="visually-hidden" id="stage-meta-flow"></span>
+                <span class="visually-hidden" id="stage-time-flow" hidden></span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                class="stage-rail-tab"
+                id="wf-step-produccion"
+                data-ws-nav="produccion"
+                data-stage="montage"
+                data-stage-key="montage"
+                data-stage-state="pending"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <span class="wf-pill-label">4. Montaje opcional</span>
+                <span class="wf-pill-num" id="stage-dot-produccion" aria-hidden="true"></span>
+                <span class="visually-hidden" id="wf-time-produccion">—</span>
+                <span class="visually-hidden" id="stage-meta-produccion"></span>
+                <span class="visually-hidden" id="stage-time-produccion" hidden></span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                class="stage-rail-tab"
+                id="wf-step-documentos"
+                data-ws-nav="documentos"
+                data-stage="production"
+                data-stage-key="production"
+                data-stage-state="pending"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <span class="wf-pill-label">5. Producción</span>
+                <span class="wf-pill-num" id="stage-dot-documentos" aria-hidden="true"></span>
+                <span class="visually-hidden" id="wf-time-documentos">—</span>
+                <span class="visually-hidden" id="stage-meta-documentos"></span>
+                <span class="visually-hidden" id="stage-time-documentos" hidden></span>
+              </button>
+
+              <button
+                type="button"
+                role="tab"
+                class="stage-rail-tab"
+                id="wf-step-postproduccion"
+                data-ws-nav="postproduccion"
+                data-stage="render"
+                data-stage-key="render"
+                data-stage-state="pending"
+                aria-selected="false"
+                tabindex="-1"
+              >
+                <span class="wf-pill-label">6. Render</span>
+                <span class="wf-pill-num" id="stage-dot-postproduccion" aria-hidden="true"></span>
+                <span class="visually-hidden" id="wf-time-postproduccion">—</span>
+                <span class="visually-hidden" id="stage-meta-postproduccion"></span>
+                <span class="visually-hidden" id="stage-time-postproduccion" hidden></span>
+              </button>
+            </div>
+
+            <!-- Sección Media Integrada: Lista compacta de escenas -->
+            <div class="sidebar-scenes-section">
+              <div class="queue-card-header">
+                <div class="queue-heading-row">
+                  <span id="center-scenes-tab-label" class="sidebar-subhead">0 Escenas</span>
+                  <span id="queue-duration-label" class="queue-dur-muted">· 0s</span>
+                </div>
+                <div class="queue-header-tools">
+                  <button type="button" id="retry-pending-scenes-btn" class="btn btn-secondary btn-xs" hidden>Reintentar</button>
+                  <div id="flow-delivery" class="inline-json-tools" hidden>
+                    <a id="bp-dl-json" href="#" download="blueprint-flow.json" class="btn-icon-inline" aria-label="Descargar JSON de Flow">⬇</a>
+                    <button type="button" id="copy-json-btn" class="visually-hidden">Copiar JSON</button>
+                    <button type="button" id="toggle-json-drawer-btn" class="btn-icon-inline" aria-label="Ver código JSON">{}</button>
+                  </div>
+                </div>
+              </div>
+
+              <span id="preparation-status" class="visually-hidden"></span>
+              <p id="preparation-note" class="visually-hidden"></p>
+
+              <div id="queue-empty-state" class="queue-empty-notice">
+                <p class="meta-text">Prepara el guion para listar las escenas aquí.</p>
+              </div>
+
+              <div id="preparation-results" class="queue-scroll-body" hidden>
+                <div id="preparation-scenes" class="bento-scene-queue"></div>
+              </div>
+            </div>
+
+            <!-- Pie Integrado: Franja limpia de Tiempo 24s / 40m -->
+            <div id="studio-telemetry-card" class="sidebar-time-footer">
+              <div class="sidebar-time-row">
+                <span class="sidebar-subhead">Tiempo</span>
+                <span class="ring-time-caption">
+                  <strong id="telemetry-total-badge">0.0s</strong>
+                  <span class="ring-goal-muted">/ 40m</span>
+                </span>
+              </div>
+
+              <progress id="telemetry-goal-bar" class="studio-progress" max="100" value="0" aria-label="Tiempo empleado sobre meta de 40 minutos"></progress>
+
+              <div id="telemetry-alert-pill" class="telemetry-alert-pill" hidden></div>
+
+              <div id="telemetry-live-box" class="telemetry-live-box" role="status" aria-live="polite" hidden>
+                <div class="telemetry-live-top">
+                  <span class="spinner-ring" aria-hidden="true"></span>
+                  <strong id="telemetry-live-label" class="telemetry-live-label">En ejecución</strong>
+                  <span id="telemetry-live-elapsed" class="telemetry-live-elapsed">00:00</span>
+                </div>
+                <p id="telemetry-live-detail" class="telemetry-live-detail"></p>
+              </div>
+
+              <details id="workflow-metrics" class="compact-subdetails workflow-metrics" hidden>
+                <summary class="compact-subsummary">
+                  <span id="workflow-metrics-engine">Motor y consumo</span>
+                  <span id="workflow-metrics-count" class="ring-time-caption"></span>
+                </summary>
+                <div id="workflow-metrics-body" role="region" aria-label="Consumo y tiempos por etapa" tabindex="0"></div>
+              </details>
+
+              <details class="compact-subdetails ring-breakdown-details">
+                <summary class="compact-subsummary">
+                  <span>Tiempos y logs</span>
+                  <span id="telemetry-steps-count" class="meta-tag">0</span>
+                </summary>
+                <div class="ring-breakdown-body">
+                  <div id="telemetry-clock-summary" class="telemetry-clock-summary" hidden></div>
+                  <div id="telemetry-stages-list" class="telemetry-stages-list"></div>
+                  <details id="telemetry-trajectory-details" class="compact-subdetails" hidden>
+                    <summary class="compact-subsummary">
+                      <span>Auditoría de trayectoria</span>
+                      <span id="telemetry-trajectory-badge" class="meta-tag">OK</span>
+                    </summary>
+                    <div id="telemetry-trajectory-body" class="telemetry-trajectory-body"></div>
+                  </details>
+                  <details id="telemetry-steps-details" class="compact-subdetails" hidden>
+                    <summary class="compact-subsummary"><span>Comandos</span></summary>
+                    <ul id="telemetry-steps-list" class="telemetry-steps-list" role="list"></ul>
+                  </details>
+                </div>
+              </details>
+            </div>
+          </div>
+        </aside>
+
+        <!-- ================================================================ -->
+        <!-- GRAN ESTUDIO BENTO DERECHO (~78%)                                -->
+        <!-- ================================================================ -->
+        <div class="bento-right-cluster">
+          <div class="bento-right-grid">
+
+            <!-- MÓDULO BENTO A (Izquierda del Bento Derecho, filas 1–2): MONITOR 9:16 -->
+            <section id="studio-monitor-card" class="studio-card bento-monitor-card" aria-labelledby="monitor-card-title">
+              <div class="bento-monitor-top">
+                <h2 id="monitor-card-title" class="visually-hidden">Vista previa 9:16</h2>
+                <span id="monitor-source-badge" class="visually-hidden">Sin señal</span>
+                <div id="monitor-source-switcher" class="monitor-switcher" role="toolbar" aria-label="Fuente del visor"></div>
+                <div id="monitor-scene-strip" class="preview-submode-wrap" hidden>
+                  <div id="monitor-scene-pills" class="visually-hidden" aria-hidden="true"></div>
+                  <div id="monitor-scene-submode" class="monitor-submode-pills" role="toolbar" aria-label="Modo de escena"></div>
+                </div>
+                <div class="monitor-view-actions" role="group" aria-label="Tamaño y guías del visor">
+                  <button
+                    type="button"
+                    id="monitor-guide-btn"
+                    class="monitor-icon-btn monitor-guide-btn"
+                    data-guide-mode="off"
+                    aria-pressed="false"
+                    aria-label="Guías de plataforma: Libre (clic para alternar TikTok, Reels, Shorts)"
+                    title="Guías opcionales de plataforma (no se exportan al video)"
+                  >
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="16" y1="3" x2="16" y2="21"/>
+                    </svg>
+                    <span id="monitor-guide-label" class="monitor-guide-label">Libre</span>
+                  </button>
+                  <button
+                    type="button"
+                    id="monitor-expand-btn"
+                    class="monitor-icon-btn"
+                    aria-pressed="false"
+                    aria-label="Ampliar monitor en ventana"
+                    title="Ampliar en ventana"
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+                    </svg>
+                  </button>
+                  <button
+                    type="button"
+                    id="monitor-fullscreen-btn"
+                    class="monitor-icon-btn"
+                    aria-pressed="false"
+                    aria-label="Pantalla completa del monitor"
+                    title="Pantalla completa (F · doble clic)"
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+
+              <div id="studio-monitor-viewport" class="monitor-viewport">
+                <span class="ratio-pill monitor-corner-ratio" aria-hidden="true">9:16</span>
+                <video
+                  id="studio-monitor-video"
+                  controlslist="nodownload"
+                  playsinline
+                  preload="metadata"
+                  width="1080"
+                  height="1920"
+                  hidden
+                ></video>
+                <img
+                  id="studio-monitor-image"
+                  alt="Vista previa vertical del episodio"
+                  width="1080"
+                  height="1920"
+                  hidden
+                >
+                <div id="studio-monitor-audio-stage" class="monitor-audio-stage" hidden>
+                  <div class="monitor-audio-emblem" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                  </div>
+                  <div class="monitor-audio-stage-top">
+                    <span id="monitor-audio-kicker" class="monitor-audio-kicker">VOZ 1.0x</span>
+                    <strong id="player-track-label" class="monitor-audio-title">Escena 1</strong>
+                  </div>
+                  <p id="monitor-audio-copy" class="monitor-audio-subtitle"></p>
+                  <audio id="tts-output-player" preload="metadata" hidden></audio>
+                </div>
+                <div id="studio-monitor-empty" class="monitor-empty-state">
+                  <div class="monitor-play-circle" aria-hidden="true">▶</div>
+                  <p id="monitor-empty-label" class="meta-text">Selecciona una escena.</p>
+                </div>
+                <div id="monitor-safe-guides" class="monitor-safe-guides" data-guide-mode="off" hidden aria-hidden="true"></div>
+              </div>
+
+              <div id="monitor-expanded-bar" class="monitor-expanded-bar" hidden>
+                <div class="monitor-expanded-transport">
+                  <button type="button" id="monitor-step-back-btn" class="monitor-step-btn" aria-label="Retroceder un fotograma" title="-1 fotograma (←)">◀</button>
+                  <button type="button" id="monitor-expanded-play-btn" class="transport-play-btn" aria-label="Reproducir o pausar" title="Reproducir / Pausar (Espacio)">
+                    <span id="monitor-expanded-play-icon" aria-hidden="true">▶</span>
+                  </button>
+                  <button type="button" id="monitor-step-fwd-btn" class="monitor-step-btn" aria-label="Avanzar un fotograma" title="+1 fotograma (→)">▶</button>
+                  <span id="monitor-expanded-time" class="transport-time">0:00 / 0:00</span>
+                  <input
+                    type="range"
+                    id="monitor-expanded-scrub"
+                    class="studio-range transport-scrub"
+                    min="0"
+                    max="100"
+                    step="0.04"
+                    value="0"
+                    aria-label="Posición del visor ampliado"
+                  >
+                  <button type="button" id="monitor-expanded-mute-btn" class="btn-icon btn-icon-xs transport-mute-btn" aria-label="Silenciar audio" title="Silenciar audio">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+                    </svg>
+                  </button>
+                </div>
+                <div class="monitor-expanded-meta">
+                  <span id="monitor-expanded-context" class="bento-pill-tag" hidden></span>
+                  <button type="button" id="monitor-exit-expanded-btn" class="btn btn-secondary btn-xs">✕ Salir (Esc)</button>
+                </div>
+              </div>
+            </section>
+
+            <!-- MÓDULO BENTO B (Arriba-Derecha): ETAPA ACTIVA Y ACCIONES -->
+            <main id="workspace-main" class="studio-card bento-stage-card" hidden>
+              <div id="workbench-stage-header" class="bento-stage-header">
+                <div class="bento-stage-title-group">
+                  <span id="workbench-stage-kicker" class="bento-kicker">PASO 1 DE 6</span>
+                  <h1 id="workbench-stage-title" class="bento-stage-heading">1. Guion y Voz 1.0x (Bloques ≤ 11s)</h1>
+                </div>
+                <div class="bento-stage-actions">
+                  <span id="workbench-stage-state-badge" class="stage-status-chip">Activa</span>
+                  <button type="button" id="toggle-master-script-btn" class="btn btn-secondary btn-xs">
+                    ✎ Guion maestro
+                  </button>
+                  <div class="inspector-scene-stepper" role="group" aria-label="Navegar etapas">
+                    <button type="button" id="workbench-prev-stage-btn" class="stepper-mini-btn" aria-label="Etapa anterior">‹</button>
+                    <button type="button" id="workbench-next-stage-btn" class="stepper-mini-btn" aria-label="Siguiente etapa">›</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Progreso HTTP en tiempo real -->
+              <div id="bp-progress-box" class="live-progress-box" role="status" aria-live="polite" hidden>
+                <div class="live-progress-top">
+                  <div class="live-progress-title-wrap">
+                    <span class="spinner-ring" aria-hidden="true"></span>
+                    <strong id="bp-progress-title" class="live-progress-title">Procesando...</strong>
+                  </div>
+                  <div class="live-progress-metrics">
+                    <span id="retime-progress-batch" class="batch-pill" hidden>1/1</span>
+                    <span id="bp-progress-elapsed" class="elapsed-pill">0s</span>
+                    <span id="bp-progress-pct" class="pct-pill">0%</span>
+                  </div>
+                </div>
+                <progress id="bp-progress-bar" class="studio-progress" max="100" value="6" aria-labelledby="bp-progress-title"></progress>
+                <div id="bp-progress-steps" class="live-progress-steps"></div>
+                <p id="bp-progress-detail" class="live-progress-detail">Iniciando...</p>
+              </div>
+
+              <div class="bento-stage-body">
+
+                <!-- PANEL 0: INVESTIGACIÓN Y GUION (ETAPA 0 OPCIONAL) -->
+                <section id="ws-panel-investigacion" class="stage-panel research-stage-panel" role="tabpanel" aria-labelledby="wf-step-investigacion" hidden>
+                  <h2 class="visually-hidden">0. Investigación, Memoria Anti-Repetición y Guion (1–10 min)</h2>
+
+                  <div class="research-bar">
+                    <div
+                      id="research-view-tablist"
+                      class="doc-tablist"
+                      role="tablist"
+                      focusgroup="tablist nomemory"
+                      aria-label="Vistas de Etapa 0"
+                    >
+                      <button
+                        type="button"
+                        role="tab"
+                        id="research-tab-btn-script"
+                        class="doc-tab"
+                        data-research-tab="script"
+                        aria-selected="true"
+                        tabindex="0"
+                        focusgroupstart
+                      >
+                        <span>Guion</span>
+                        <span id="research-draft-stats" class="doc-tab-meta">0 pal · ~0s</span>
+                      </button>
+                      <button
+                        type="button"
+                        role="tab"
+                        id="research-tab-btn-dossier"
+                        class="doc-tab"
+                        data-research-tab="dossier"
+                        aria-selected="false"
+                        tabindex="-1"
+                      >
+                        <span>Investigación</span>
+                        <span id="research-sources-count-pill" class="doc-tab-meta" hidden>0</span>
+                      </button>
+                    </div>
+
+                    <div class="research-bar-actions">
+                      <button id="open-editorial-from-stage0-btn" type="button" class="btn-link">Registro</button>
+                      <button id="refresh-research-btn" type="button" class="btn-link">Actualizar</button>
+                      <button type="button" class="btn-link" data-copy-prompt="research-chat-request">Copiar prompt</button>
+                      <span id="research-chat-request" class="documents-chat-request visually-hidden"></span>
+                      <button type="button" id="research-save-draft-btn" class="btn btn-secondary btn-xs" hidden>Guardar</button>
+                      <button type="button" id="research-promote-btn" class="btn btn-primary btn-xs" hidden>Promover a 1. Voz →</button>
+                      <button type="button" id="research-goto-voice-btn" class="btn btn-primary btn-xs" data-ws-nav="textos" hidden>Ir a 1. Voz →</button>
+                    </div>
+                  </div>
+
+                  <p id="research-stage-status" class="meta-text research-status-note" role="status" aria-live="polite">
+                    El encargo orienta el guion, la investigación y la dirección audiovisual.
+                  </p>
+
+                  <div id="research-empty-box" class="compact-empty-notice">
+                    <span id="research-empty-label" class="meta-text">
+                      Sin investigación de Etapa 0. Pide en el chat «Realízame un video de 3 minutos» o ingresa un guion directo en 1. Voz.
+                    </span>
+                    <button type="button" class="btn btn-secondary btn-xs" data-ws-nav="textos">Ir a 1. Voz →</button>
+                  </div>
+
+                  <div id="research-content-grid" class="doc-tabs-viewport" hidden>
+                    <!-- PESTAÑA 1: GUION HABLADO (EDITOR LIMPIO SIN CAJAS) -->
+                    <div
+                      id="research-tabpanel-script"
+                      class="doc-tabpanel"
+                      role="tabpanel"
+                      aria-labelledby="research-tab-btn-script"
+                    >
+                      <div class="doc-pane-inner doc-script-pane">
+                        <label for="research-draft-textarea" class="visually-hidden">Guion hablado (1.0x)</label>
+                        <textarea
+                          id="research-draft-textarea"
+                          class="doc-script-textarea"
+                          rows="14"
+                          aria-label="Borrador de guion de Etapa 0"
+                          placeholder="Aquí aparecerá el guion calibrado de Etapa 0..."
+                        ></textarea>
+                        <div class="doc-pane-footer">
+                          <span id="research-draft-cadence-note" class="meta-text">Cadencia Ciro 1.0x (~180 pal/min · texto hablado limpio).</span>
+                          <div class="bar-title-group">
+                            <button type="button" id="research-repromote-link" class="btn-link" hidden>Re-promover a 1. Voz</button>
+                            <a id="research-dl-script" href="#" download="script-draft.md" class="btn-link" hidden>⬇ script-draft.md</a>
+                          </div>
+                        </div>
+                        <p id="research-feedback" class="toast-msg" role="status" aria-live="polite" hidden></p>
+                      </div>
+                    </div>
+
+                    <!-- PESTAÑA 2: INVESTIGACIÓN (LECTURA EDITORIAL PLANA, 1 SOLO SCROLL) -->
+                    <div
+                      id="research-tabpanel-dossier"
+                      class="doc-tabpanel"
+                      role="tabpanel"
+                      aria-labelledby="research-tab-btn-dossier"
+                      hidden="until-found"
+                    >
+                      <div class="doc-pane-inner doc-article-flow">
+                        <div class="doc-meta-row">
+                          <div id="research-meta-strip" class="doc-meta-inline" hidden></div>
+                          <a id="research-dl-md" href="#" download="research.md" class="btn-link" hidden>⬇ research.md</a>
+                        </div>
+
+                        <blockquote class="doc-thesis-quote">
+                          <p id="research-thesis-text" class="doc-thesis-text"></p>
+                          <p id="research-angle-text" class="doc-angle-text" hidden></p>
+                        </blockquote>
+
+                        <div id="research-concepts-block" class="doc-concepts-block" hidden>
+                          <div id="research-terms-group" class="doc-concept-row" hidden>
+                            <span class="doc-kicker">Términos clave</span>
+                            <div id="research-terms-list" class="doc-terms-inline"></div>
+                          </div>
+                          <div id="research-examples-group" class="doc-concept-row" hidden>
+                            <span class="doc-kicker">Ejemplos aplicados</span>
+                            <ul id="research-examples-list" class="doc-plain-list" role="list"></ul>
+                          </div>
+                        </div>
+
+                        <div id="research-rendered-md" class="doc-article-sections"></div>
+
+                        <section class="doc-article-section">
+                          <h3 class="doc-section-heading">Fuentes verificables</h3>
+                          <div id="research-sources-list" class="doc-sources-list"></div>
+                        </section>
+
+                        <details class="compact-subdetails doc-raw-toggle">
+                          <summary class="compact-subsummary"><span>Ver Markdown original (research.md)</span></summary>
+                          <pre id="research-raw-md" class="research-md-pre"></pre>
+                        </details>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                <!-- PANEL 1: VOZ 1.0x -->
+                <section id="ws-panel-textos" class="stage-panel" role="tabpanel" aria-labelledby="wf-step-textos">
+                  <h2 class="visually-hidden">1. Guion y Voz 1.0x (Bloques ≤ 11s)</h2>
+
+                  <div id="voice-ready-compact-banner" class="bento-ready-strip voice-ready-header" hidden>
+                    <div class="bar-title-group">
+                      <span class="scene-state-pill is-done">✓ Voz 1.0x sellada</span>
+                      <span id="voice-ready-summary-text" class="meta-text">Bloques de voz ≤ 11s y reloj de palabras listos.</span>
+                    </div>
+                    <div class="voice-ready-actions">
+                      <button type="button" id="voice-play-all-btn" class="btn btn-primary btn-xs voice-play-all-btn" aria-pressed="false">
+                        ▶ Escuchar todo
+                      </button>
+                      <button type="button" class="btn btn-secondary btn-xs" data-ws-nav="historia">
+                        Ir a 2. Dirección →
+                      </button>
+                    </div>
+                  </div>
+
+                  <div id="voice-continuous-script-panel" class="voice-continuous-feed" role="region" aria-label="Guion continuo sincronizado con voz 1.0x" hidden>
+                    <div id="voice-continuous-script-list" class="voice-script-list"></div>
+                  </div>
+
+                  <div id="master-script-editor-panel" class="master-script-panel">
+                    <div class="card-bar">
+                      <div class="bar-title-group">
+                        <label for="bp-text-input" class="field-label">Guion completo</label>
+                        <span id="bp-word-counter" class="meta-tag">0 palabras</span>
+                        <span id="bp-scene-estimator" class="meta-tag">~0 bloques ≤ 11s</span>
+                      </div>
+                      <div class="bar-title-group">
+                        <input
+                          type="file"
+                          id="bp-media-file"
+                          accept=".mp4,.mov,.mp3,.m4a,.wav,audio/*,video/*"
+                          class="visually-hidden"
+                        >
+                        <label for="bp-media-file" id="bp-media-drop-label" class="btn btn-secondary btn-xs">
+                          Transcribir audio/video
+                        </label>
+                        <span id="bp-media-meta" class="meta-tag" hidden></span>
+                        <button type="button" id="bp-clear-btn" class="btn-link">Limpiar</button>
+                        <button type="button" id="ws-save-project-btn" class="visually-hidden">Guardar</button>
+                        <button type="button" id="textos-open-produccion-btn" class="visually-hidden" hidden>Ir a Montaje</button>
+                      </div>
+                    </div>
+
+                    <div class="voice-inline-bar">
+                      <span class="field-label">Voz:</span>
+                      <div id="voice-selector-cards" class="voice-pills-row" role="radiogroup" aria-label="Modo de voz clonada"></div>
+                      <select id="active-voice-select" hidden>
+                        <option value="auto">✨ Emoción por escena</option>
+                      </select>
+                    </div>
+
+                    <div id="bp-ref-player-box" class="ref-audio-strip" hidden>
+                      <span class="asset-pill is-original">AUDIO TRANSCRITO</span>
+                      <audio id="bp-ref-player" controls preload="metadata"></audio>
+                    </div>
+
+                    <textarea
+                      id="bp-text-input"
+                      rows="4"
+                      aria-label="Guion del proyecto"
+                      placeholder="Escribe o pega el guion completo aquí..."
+                    ></textarea>
+
+                    <div class="card-footer-row">
+                      <span class="meta-text">Locución intacta a 1.0x + reloj voice-clock.json.</span>
+                      <button type="button" id="smart-blueprint-btn" class="btn btn-primary btn-xs">
+                        Generar escenas 1.0x
+                      </button>
+                    </div>
+                  </div>
+
+                  <p id="tts-feedback" class="toast-msg" role="status" aria-live="polite" hidden></p>
+
+                  <div id="json-inspector-drawer" class="sub-panel json-drawer" hidden>
+                    <div class="card-bar">
+                      <div class="bar-title-group">
+                        <label for="bp-json-viewer" class="field-label">Blueprint JSON</label>
+                        <span id="kpi-acoustics" class="meta-tag">flow-presentador-1</span>
+                      </div>
+                      <div class="bar-title-group">
+                        <button type="button" id="drawer-copy-json-btn" class="btn btn-secondary btn-xs">Copiar</button>
+                        <button type="button" id="close-json-drawer-btn" class="btn-link">Cerrar ✕</button>
+                      </div>
+                    </div>
+                    <textarea id="bp-json-viewer" class="code-textarea" rows="5" readonly></textarea>
+                  </div>
+                </section>
+
+                <!-- PANEL 2: HISTORIA VISUAL -->
+                <section id="ws-panel-historia" class="stage-panel" role="tabpanel" aria-labelledby="wf-step-historia" hidden>
+                  <h2 class="visually-hidden">2. Dirección (Antes de Flow)</h2>
+                  <div class="bento-action-row">
+                    <button type="button" class="btn btn-primary btn-xs" data-copy-prompt="story-chat-request">Copiar instrucción</button>
+                    <button id="refresh-story-btn" type="button" class="btn btn-secondary btn-xs">Actualizar</button>
+                    <span id="story-chat-request" class="documents-chat-request"></span>
+                  </div>
+                  <p id="story-stage-status" class="meta-text" role="status" aria-live="polite">Montaje directo o ensayo opcional con voz y sonido.</p>
+                  <div id="story-beats-preview" style="white-space:pre-wrap" class="story-beats-panel" hidden></div>
+                </section>
+
+                <!-- PANEL 3: GOOGLE FLOW -->
+                <section id="ws-panel-flow" class="stage-panel" role="tabpanel" aria-labelledby="wf-step-flow" hidden>
+                  <h2 class="visually-hidden">3. Clips del Presentador en Google Flow</h2>
+                  <div class="bento-action-row">
+                    <button type="button" class="btn btn-primary btn-xs" data-copy-prompt="flow-chat-request">Copiar instrucción</button>
+                    <button id="refresh-flow-btn" type="button" class="btn btn-secondary btn-xs">Actualizar</button>
+                    <span id="flow-chat-request" class="documents-chat-request"></span>
+                  </div>
+                  <p id="flow-stage-status" class="meta-text" role="status" aria-live="polite">Las intervenciones de Ciro se eligen con la voz definitiva.</p>
+                  <section id="presenter-schedule" aria-label="Apariciones de Ciro" hidden></section>
+                  <div id="flow-stage-scenes" class="flow-stage-scenes"></div>
+                </section>
+
+                <!-- PANEL 4: MONTAJE BASE -->
+                <section id="ws-panel-produccion" class="stage-panel" role="tabpanel" aria-labelledby="wf-step-produccion" hidden>
+                  <h2 class="visually-hidden">4. Montaje Base (Video Base sincronizado)</h2>
+                  <div id="produccion-empty-state" class="compact-empty-notice" hidden>
+                    <span class="meta-text">Prepara primero las escenas de voz en 1. Voz.</span>
+                    <button type="button" id="produccion-goto-textos-btn" class="btn btn-secondary btn-xs">Ir a 1. Voz</button>
+                  </div>
+
+                  <div id="produccion-main-content" class="produccion-stack" hidden>
+                    <div class="studio-master-bar">
+                      <div class="master-bar-left">
+                        <span id="kpi-duration" class="meta-tag">0s</span>
+                        <span id="kpi-scenes" class="meta-tag">0 esc</span>
+                        <span id="kpi-words" class="visually-hidden">0 pal.</span>
+                        <span id="retime-ready-counter" class="count-pill">0/0 clips listos</span>
+                      </div>
+                      <div class="master-bar-right">
+                        <input type="file" id="flow-batch-video-input" accept=".mp4,.mov,video/*" multiple class="visually-hidden">
+                        <label for="flow-batch-video-input" class="btn btn-secondary btn-xs">+ Subir clips</label>
+                        <button type="button" id="merge-render-btn" class="btn btn-primary btn-xs">Unir Video Base</button>
+                      </div>
+                    </div>
+
+                    <p id="flow-retime-feedback" class="toast-msg" role="status" aria-live="polite" hidden></p>
+                    <p id="merge-feedback" class="toast-msg" role="status" aria-live="polite" hidden></p>
+
+                    <div id="merge-result-box" class="sub-panel final-video-Banner" hidden>
+                      <div class="card-bar">
+                        <div class="bar-title-group">
+                          <span class="asset-pill is-final">✓ BASE 24FPS + FLAC</span>
+                          <span id="merged-stream-copy-badge" class="asset-pill is-fast" hidden>⚡ Stream-copy</span>
+                          <span id="merged-final-meta" class="meta-text">24fps CFR + FLAC 1.0x sin deriva</span>
+                        </div>
+                        <div class="export-group">
+                          <button type="button" id="preview-base-in-monitor-btn" class="btn btn-secondary btn-xs">▶ Ver</button>
+                          <a id="merged-final-dl" href="#" download="video-final-completo-voz-ciro.mp4" class="btn btn-primary btn-xs">⬇ MP4</a>
+                        </div>
+                      </div>
+                      <video id="merged-final-video" controls controlslist="nodownload" playsinline preload="metadata" hidden></video>
+                    </div>
+
+                    <div id="scene-slots-grid" class="scene-slots-grid"></div>
+                  </div>
+                </section>
+
+                <!-- PANEL 5: DIRECCIÓN, ACTIVOS Y ESCENAS -->
+                <section id="ws-panel-documentos" class="stage-panel" role="tabpanel" aria-labelledby="wf-step-documentos" hidden>
+                  <h2 class="visually-hidden">5. Producción</h2>
+                  <div class="bento-action-row">
+                    <button type="button" class="btn btn-secondary btn-xs" data-copy-prompt="documents-chat-request">Copiar instrucción</button>
+                    <button type="button" id="refresh-documents-btn" class="btn btn-secondary btn-xs">Actualizar</button>
+                    <span id="documents-chat-request" class="documents-chat-request"></span>
+                  </div>
+                  <p id="documents-status" class="meta-text"></p>
+                  <p id="documents-feedback" class="toast-msg" role="status" aria-live="polite" hidden></p>
+                  <div id="documents-list" class="documents-list"></div>
+                </section>
+
+                <!-- PANEL 6: CORTE CREATIVO Y PUBLICACIÓN -->
+                <section id="ws-panel-postproduccion" class="stage-panel" role="tabpanel" aria-labelledby="wf-step-postproduccion" hidden>
+                  <h2 class="visually-hidden">6. Corte creativo y publicación</h2>
+                  <div class="bento-action-row">
+                    <button id="refresh-postproduction-btn" type="button" class="btn btn-secondary btn-xs">Actualizar</button>
+                    <button id="postproduction-copy-command" type="button" class="btn btn-ghost btn-xs" data-copy-prompt="postproduction-chat-request">Copiar instrucción</button>
+                    <span id="postproduction-chat-request" class="documents-chat-request"></span>
+                  </div>
+                  <p id="postproduction-status" class="meta-text" role="status" aria-live="polite">Corte en preparación.</p>
+
+                  <p id="episode-postprod-summary" class="meta-text"></p>
+                  <details id="episode-video-review" class="compact-subdetails" hidden>
+                    <summary class="compact-subsummary">Ver qué revisó Astra</summary>
+                    <p id="episode-review-notes" class="meta-text"></p>
+                    <details id="episode-story-reading" class="compact-subdetails" hidden>
+                      <summary class="compact-subsummary">Qué se entendió con y sin sonido</summary>
+                      <pre id="episode-story-passages" tabindex="0" class="tiktok-md-pre" aria-label="Lecturas por idea"></pre>
+                    </details>
+                    <pre id="episode-review-windows" tabindex="0" class="tiktok-md-pre" aria-label="Consultas audiovisuales por sesión"></pre>
+                  </details>
+                  <p id="postproduction-feedback" class="toast-msg" role="status" aria-live="polite" hidden></p>
+
+                  <div id="postproduction-result" class="sub-panel final-delivery-card" hidden>
+                    <div class="card-bar">
+                      <div class="bar-title-group">
+                        <span id="postproduction-title" class="asset-pill">Modo creativo</span>
+                        <span id="postproduction-delivery-meta" class="meta-text">Entrega TikTok</span>
+                      </div>
+                    </div>
+                    <div class="tiktok-assets">
+                      <div class="tiktok-media">
+                        <button type="button" id="preview-final-in-monitor-btn" class="btn btn-secondary btn-xs">▶ Ver video</button>
+                        <a id="postproduction-download" class="btn btn-primary btn-xs" download>Descargar MP4</a>
+                      </div>
+                      <div class="tiktok-media">
+                        <button type="button" id="preview-cover-in-monitor-btn" hidden aria-label="Ampliar portada">
+                          <img id="tiktok-thumbnail" width="96" height="128" alt="Portada del episodio">
+                        </button>
+                        <a id="postproduction-cover-download" class="btn btn-secondary btn-xs" download="portada-tiktok.png" hidden>Descargar PNG</a>
+                      </div>
+                    </div>
+                    <details id="tiktok-md-preview-details" class="compact-subdetails" open hidden>
+                      <summary class="compact-subsummary">Descripción para TikTok</summary>
+                      <pre id="tiktok-md-preview-pre" class="tiktok-md-pre" tabindex="0" role="region" aria-label="Descripción con hashtags"><code id="tiktok-md-preview-code"></code></pre>
+                      <div class="export-group">
+                        <button type="button" id="copy-tiktok" class="btn btn-secondary btn-xs">Copiar descripción</button>
+                        <a id="postproduction-md-download" class="btn btn-ghost btn-xs" download="descripcion.txt" hidden>Descargar TXT</a>
+                      </div>
+                    </details>
+                    <button type="button" id="save-tiktok" class="btn btn-primary" hidden>Guardar paquete en Videos IA</button>
+                  </div>
+                </section>
+
+              </div>
+            </main>
+
+            <!-- MÓDULO BENTO C (Abajo-Derecha): INSPECTOR CONTEXTUAL DE ESCENA / MOMENTO -->
+            <section id="scene-detail-card" class="studio-card bento-script-card" aria-labelledby="scene-detail-heading">
+              <div class="inspector-card-head">
+                <div class="bar-title-group">
+                  <h2 id="scene-detail-heading" class="studio-card-title">Guion y Voz de Escena 01</h2>
+                  <span id="scene-detail-context-pill" class="meta-tag is-accent" hidden></span>
+                </div>
+                <div class="inspector-scene-stepper" role="group" aria-label="Cambiar escena activa">
+                  <button type="button" id="detail-prev-scene-btn" class="stepper-mini-btn" aria-label="Escena anterior">‹</button>
+                  <span id="detail-scene-counter" class="stepper-scene-badge">01 / 01</span>
+                  <button type="button" id="detail-next-scene-btn" class="stepper-mini-btn" aria-label="Escena siguiente">›</button>
+                </div>
+              </div>
+
+              <div id="scene-detail-copy-box" class="scene-detail-copy-box">
+                Selecciona una escena de la cola central para leer su locución completa.
+              </div>
+
+              <div class="bento-script-footer">
+                <span id="scene-detail-meta" class="bento-pill-tag">0s · 0 palabras</span>
+                <span id="scene-detail-tail-badge" class="bento-tail-pill" data-tail-state="idle" hidden>Cola —</span>
+                <span id="scene-detail-tone-badge" class="bento-pill-tag">Tono: Normal</span>
+
+                <div class="bento-script-quick-btns">
+                  <button type="button" id="scene-detail-play-wav-btn" class="btn btn-secondary btn-xs" aria-label="Escuchar voz 1.0x de la escena">
+                    ▶ Voz
+                  </button>
+                </div>
+              </div>
+
+              <span id="scene-detail-visual-info" class="visually-hidden"></span>
+            </section>
+
+            <!-- MÓDULO BENTO D (Abajo a todo lo ancho del Bento Derecho): TRANSPORTE UNIFICADO + ONDAS 1..N -->
+            <section id="studio-timeline-deck" class="studio-card bento-waveform-deck" aria-label="Transporte y línea de tiempo por bloques">
+              <div class="bento-transport-bar">
+                <button
+                  type="button"
+                  id="timeline-play-toggle-btn"
+                  class="transport-play-btn"
+                  aria-label="Reproducir o pausar vista previa"
+                  disabled
+                >
+                  <span id="timeline-play-icon" aria-hidden="true">▶</span>
+                </button>
+
+                <span id="timeline-transport-time" class="transport-time-readout">0:00 / 0:00</span>
+
+                <label for="timeline-scrub-slider" class="visually-hidden">Posición de reproducción</label>
+                <input
+                  type="range"
+                  id="timeline-scrub-slider"
+                  class="studio-range-slider"
+                  min="0"
+                  max="100"
+                  step="0.05"
+                  value="0"
+                  disabled
+                >
+
+                <div id="timeline-playback-scope" class="transport-scope-toggle" role="group" aria-label="Modo de reproducción" hidden>
+                  <button type="button" class="transport-scope-btn is-active" data-playback-scope="all" aria-pressed="true" title="Reproducir todas las escenas de corrido">Todo</button>
+                  <button type="button" class="transport-scope-btn" data-playback-scope="scene" aria-pressed="false" title="Reproducir solo la escena actual">Escena</button>
+                </div>
+
+                <button
+                  type="button"
+                  id="timeline-mute-btn"
+                  class="transport-mute-btn"
+                  aria-label="Silenciar o activar audio"
+                >
+                  <svg id="timeline-vol-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                  </svg>
+                </button>
+              </div>
+
+              <div id="studio-timeline-track" class="bento-waveform-track"></div>
+              <div class="bento-waveform-ruler">
+                <span id="timeline-start-label">0:00</span>
+                <span id="timeline-summary-badge">0:00</span>
+              </div>
+            </section>
+
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ==================================================================== -->
+      <!-- 2B. LIENZO INFINITO ISOMÉTRICO 2.5D — FÁBRICA AUTÓNOMA DE VIDEOS     -->
+      <!-- ==================================================================== -->
+      <section id="factory-canvas-workspace" class="factory-canvas-workspace" hidden aria-label="Fábrica autónoma isométrica de videos">
+        <div class="fc-stage-pane">
+          <div class="fc-world-surface">
+            <canvas id="factory-iso-canvas" class="fc-iso-canvas" tabindex="0" aria-label="Lienzo de la fábrica. Selecciona una oficina para acercarte. Usa las flechas para desplazar, más o menos para hacer zoom y cero o Escape para volver a la panorámica."></canvas>
+            <figure id="fc-preview-stage" class="fc-floating-video" aria-label="Video 9:16 en el lienzo" inert></figure>
+            <div id="fc-delivery-video-file" class="fc-delivery-video-file" hidden>
+              
+              <button id="fc-delivery-file-activate" class="fc-delivery-file-activate" type="button"
+                      aria-label="Acercar archivo de video" title="Acercar archivo de video"></button>
+              <span class="fc-delivery-file-badge fc-delivery-file-format" aria-hidden="true">MP4</span>
+              <a id="fc-delivery-file-download" class="fc-delivery-file-badge fc-delivery-file-download"
+                 aria-label="Descargar MP4" title="Descargar MP4" download hidden>
+                <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1v7m-3-3 3 3 3-3M2 9v2h8V9"/></svg>
+                <span aria-hidden="true">MP4</span>
+              </a>
+            </div>
+            <aside id="fc-office-popover" class="fc-office-popover" data-layout="docked" hidden aria-label="Detalle de estación seleccionada">
+              <div id="fc-office-pop-handle" class="fc-office-pop-head">
+                <div class="fc-office-pop-title-group">
+                  <span id="fc-office-pop-step" class="fc-office-pop-step">01</span>
+                  <strong id="fc-office-pop-name" class="fc-office-pop-name">Investigación</strong>
+                </div>
+                <div class="fc-office-pop-status-row">
+                  <span id="fc-office-pop-badge" class="fc-office-pop-badge">En espera</span>
+                  <span id="fc-office-pop-pct" class="fc-office-pop-pct">0%</span>
+                </div>
+                <div class="fc-office-pop-win-btns">
+                  <button type="button" id="fc-office-pop-dock-btn" class="fc-office-pop-icon-btn" aria-label="Desacoplar tarjeta" title="Desacoplar tarjeta">
+                    <svg class="fc-icon-undock" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2.5"/><path d="M9 15 15 9m0 0h-4.5m4.5 0v4.5"/></svg>
+                    <svg class="fc-icon-dock" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M4 15h16"/></svg>
+                  </button>
+                  <button type="button" id="fc-office-pop-close" class="fc-office-pop-icon-btn fc-office-pop-close" aria-label="Cerrar tarjeta" title="Cerrar">✕</button>
+                </div>
+              </div>
+              <p id="fc-office-pop-detail" class="fc-office-pop-detail"></p>
+              <div class="fc-office-pop-actions">
+                <button type="button" id="fc-office-pop-bento-btn" class="fc-seg-btn fc-cta-btn" hidden>
+                  <span>Abrir en Bento</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+                <button type="button" id="fc-office-pop-retry-btn" class="fc-seg-btn fc-office-pop-retry" hidden>Reintentar etapa</button>
+              </div>
+            </aside>
+          </div>
+
+          <footer class="fc-footer-hud" aria-label="Avance y controles de la fábrica">
+            <div class="fc-footer-progress">
+              <span id="fc-assembly-progress-pct" class="fc-footer-pct">0%</span>
+              <div id="fc-station-track" class="fc-station-track" role="group" aria-label="Avance de las 8 estaciones"></div>
+              <div class="fc-footer-status-copy">
+                <span id="fc-assembly-phase-label" role="status">En espera</span>
+                <span id="fc-legend-scene" hidden></span>
+                <span id="fc-scene-time" hidden></span>
+              </div>
+              <details id="fc-legend-disclosure" class="fc-legend-disclosure">
+                <summary class="fc-footer-pill-btn">
+                  <span>Capas</span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 10 4-4 4 4"/></svg>
+                </summary>
+                <div class="fc-legend-popover">
+                  <div class="fc-legend-pop-head">
+                    <span class="fc-legend-title">Capas del ensamblaje</span>
+                    <progress id="fc-assembly-progress-bar" max="100" value="0" aria-label="Progreso de construcción del video"></progress>
+                  </div>
+                  <ul id="fc-layer-legend" class="fc-layer-legend"></ul>
+                </div>
+              </details>
+            </div>
+
+            <div class="fc-footer-controls">
+              <div id="fc-canvas-tools" class="fc-canvas-tools" role="toolbar" focusgroup="toolbar wrap" aria-label="Controles del lienzo">
+                <button type="button" id="fc-cam-panorama-btn" class="fc-icon-action" aria-label="Panorámica" title="Panorámica (0)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5m0 6v5h-5m-6 0H4v-5"/></svg>
+                </button>
+                <button type="button" id="fc-expand-assembly-btn" class="fc-icon-action" aria-label="Enfocar video 9:16" title="Enfocar torre de video" aria-controls="fc-preview-stage">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="3" width="11" height="18" rx="2"/><path d="m11 9 4 3-4 3z"/></svg>
+                </button>
+                <button type="button" id="fc-pause-visual-btn" class="fc-icon-action" aria-label="Pausar vista" title="Pausar vista">
+                  <svg class="fc-icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>
+                  <svg class="fc-icon-resume" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>
+                </button>
+              </div>
+
+              <div class="fc-zoom-cluster" role="group" aria-label="Zoom de cámara">
+                <button type="button" id="fc-cam-zoom-out-btn" class="fc-mini-btn" aria-label="Alejar cámara" title="Alejar">−</button>
+                <span id="fc-cam-hud-label" class="fc-cam-meta">100%</span>
+                <button type="button" id="fc-cam-zoom-in-btn" class="fc-mini-btn" aria-label="Acercar cámara" title="Acercar">+</button>
+              </div>
+
+              <details id="fc-canvas-menu" class="fc-canvas-menu">
+                <summary class="fc-footer-pill-btn">
+                  <span>Cámara</span>
+                  <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 10 4-4 4 4"/></svg>
+                </summary>
+                <div class="fc-menu-sheet">
+                  <div class="fc-sheet-section">
+                    <span class="fc-sheet-kicker">Escena</span>
+                    <div class="fc-scene-nav" role="group" aria-label="Escenas">
+                      <button type="button" id="fc-scene-previous" class="fc-seg-btn fc-stepper-btn" aria-label="Escena anterior">‹</button>
+                      <select id="fc-scene-select" class="fc-sheet-select" aria-label="Escena del video"></select>
+                      <button type="button" id="fc-scene-next" class="fc-seg-btn fc-stepper-btn" aria-label="Escena siguiente">›</button>
+                      <button type="button" id="fc-scene-follow" class="fc-seg-btn" aria-pressed="true">Seguir</button>
+                    </div>
+                  </div>
+
+                  <div class="fc-sheet-section" role="group" aria-label="Enfoque de cámara">
+                    <span class="fc-sheet-kicker">Oficina y enfoque</span>
+                    <select id="fc-office-select" class="fc-office-select fc-sheet-select" aria-label="Acercar a una oficina">
+                      <option value="">Ir a oficina…</option>
+                    </select>
+                    <div class="fc-sheet-actions-grid">
+                      <button type="button" id="fc-cam-active-btn" class="fc-seg-btn">Oficina activa</button>
+                      <button type="button" id="fc-cam-follow-btn" class="fc-seg-btn" aria-pressed="false">Seguir material</button>
+                    </div>
+                  </div>
+
+                  <div id="fc-office-actions" class="fc-sheet-section fc-office-actions" hidden role="group" aria-label="Oficina seleccionada">
+                    <span class="fc-sheet-kicker">Estación seleccionada</span>
+                    <span id="fc-office-action-status" class="fc-office-status-line"></span>
+                    <div class="fc-office-cta-stack">
+                      <button type="button" id="fc-open-office-bento-btn" class="fc-seg-btn fc-cta-btn" hidden>
+                        <span>Abrir etapa en Bento</span>
+                        <span aria-hidden="true">→</span>
+                      </button>
+                      <button type="button" id="fc-retry-office-btn" class="fc-seg-btn" hidden>Reintentar etapa</button>
+                    </div>
+                  </div>
+
+                  <div id="fc-preview-audio-slot" class="fc-sheet-section fc-sheet-media-slot"></div>
+                  <div id="fc-deliverable-card" class="fc-sheet-section fc-deliverable-actions" hidden aria-label="Acciones del video terminado"></div>
+                </div>
+              </details>
+            </div>
+          </footer>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================================================================== -->
+    <!-- MODAL 1: CREAR O RENOMBRAR PROYECTO (<dialog closedby="any">)        -->
+    <!-- ==================================================================== -->
+    <dialog id="project-modal-dialog" class="studio-dialog" closedby="any" aria-labelledby="project-modal-title">
+      <form id="project-modal-form" method="dialog" class="dialog-shell">
+        <header class="dialog-head">
+          <h2 id="project-modal-title" class="dialog-title">Nuevo proyecto</h2>
+          <button type="button" id="close-project-modal-btn" class="btn-icon" aria-label="Cerrar">✕</button>
+        </header>
+        <div class="dialog-body stack-form">
+          <input type="hidden" id="project-modal-id" value="">
+          <input type="hidden" id="project-modal-source-url" value="">
+          <div id="project-modal-source-preview" class="modal-source-ref" hidden></div>
+          <div class="field">
+            <label for="project-modal-name" class="field-label">Nombre del proyecto</label>
+            <input
+              type="text"
+              id="project-modal-name"
+              placeholder="Ej: Cómo funciona RAG por dentro"
+              required
+              autocomplete="off"
+            >
+          </div>
+          <fieldset class="duration-picker-fieldset" id="project-modal-duration-fieldset">
+            <div class="duration-picker-head">
+              <legend class="field-label">Duración objetivo del video</legend>
+              <span id="project-modal-duration-hint" class="duration-picker-hint">~540 palabras · 9:16</span>
+            </div>
+            <div class="duration-picker-row">
+              <div class="duration-presets-group" id="project-modal-duration-presets">
+                <label class="duration-choice-pill"><input type="radio" name="project-target-minutes" value="1"><span>1 min</span></label>
+                <label class="duration-choice-pill"><input type="radio" name="project-target-minutes" value="2"><span>2 min</span></label>
+                <label class="duration-choice-pill"><input type="radio" name="project-target-minutes" value="3" checked><span>3 min</span></label>
+                <label class="duration-choice-pill"><input type="radio" name="project-target-minutes" value="5"><span>5 min</span></label>
+                <label class="duration-choice-pill"><input type="radio" name="project-target-minutes" value="8"><span>8 min</span></label>
+                <label class="duration-choice-pill"><input type="radio" name="project-target-minutes" value="10"><span>10 min</span></label>
+              </div>
+              <label class="duration-custom-wrap" aria-label="Minutos exactos (1 a 20)">
+                <input
+                  type="number"
+                  id="project-modal-minutes"
+                  class="duration-custom-input"
+                  min="1"
+                  max="20"
+                  step="1"
+                  value="3"
+                >
+                <span>min</span>
+              </label>
+            </div>
+          </fieldset>
+          <div class="field" id="project-modal-desc-field">
+            <label for="project-modal-desc" class="field-label">Enfoque o nota breve (opcional)</label>
+            <input
+              type="text"
+              id="project-modal-desc"
+              placeholder="Ej: Explicar con ejemplos de trabajo y estudio"
+              autocomplete="off"
+            >
+          </div>
+        </div>
+        <footer class="dialog-foot">
+          <button type="button" id="cancel-project-modal-btn" class="btn btn-secondary btn-sm">Cancelar</button>
+          <button type="submit" id="submit-project-modal-btn" class="btn btn-primary btn-sm">Crear proyecto</button>
+        </footer>
+      </form>
+    </dialog>
+
+    <!-- ==================================================================== -->
+    <!-- MODAL 2: CONFIRMACIÓN DE ELIMINACIÓN (<dialog closedby="any">)       -->
+    <!-- ==================================================================== -->
+    <dialog id="confirm-delete-dialog" class="studio-dialog" closedby="any" aria-labelledby="confirm-delete-title" aria-describedby="confirm-delete-message confirm-delete-scope">
+      <div class="dialog-shell">
+        <header class="dialog-head">
+          <h2 id="confirm-delete-title" class="dialog-title">Confirmar eliminación</h2>
+          <button type="button" id="close-confirm-delete-btn" class="btn-icon" aria-label="Cerrar">✕</button>
+        </header>
+        <div class="dialog-body stack-form">
+          <p id="confirm-delete-message" class="confirm-msg-text">
+            ¿Estás seguro de que deseas eliminar este elemento?
+          </p>
+          <div id="confirm-delete-scope" class="confirm-scope-box">
+            Esta acción eliminará permanentemente los archivos asociados y no se puede deshacer.
+          </div>
+        </div>
+        <footer class="dialog-foot">
+          <button type="button" id="cancel-confirm-delete-btn" class="btn btn-secondary btn-sm">Cancelar</button>
+          <button type="button" id="accept-confirm-delete-btn" class="btn btn-danger btn-sm">Sí, eliminar definitivamente</button>
+        </footer>
+      </div>
+    </dialog>
+
+    <!-- ==================================================================== -->
+    <!-- MODAL 3: RESUMEN DE VIDEO DEL RADAR (<dialog closedby="any">)        -->
+    <!-- ==================================================================== -->
+    <dialog id="radar-inspect-dialog" class="studio-dialog studio-dialog-xl" closedby="any" aria-labelledby="radar-inspect-modal-title">
+      <div class="dialog-shell">
+        <header class="dialog-head">
+          <div class="radar-inspect-head-meta">
+            <span class="radar-inspect-kicker">Resumen Gemini Multimodal</span>
+            <h1 id="radar-inspect-modal-title" class="dialog-title">Resumen del video</h1>
+          </div>
+          <button type="button" id="close-radar-inspect-btn" class="btn-icon" aria-label="Cerrar resumen" autofocus>✕</button>
+        </header>
+        <div id="radar-inspect-modal-body" class="dialog-body radar-inspect-modal-body"></div>
+        <footer class="dialog-foot radar-inspect-modal-foot">
+          <a id="radar-inspect-yt-link" class="btn btn-ghost btn-sm" href="#" target="_blank" rel="noopener noreferrer" hidden>Abrir en YouTube ↗</a>
+          <div class="radar-inspect-foot-actions">
+            <button type="button" id="radar-inspect-refresh-btn" class="btn btn-ghost btn-sm" hidden>Re-analizar</button>
+            <button type="button" id="radar-inspect-copy-btn" class="btn btn-secondary btn-sm" hidden>Copiar resumen</button>
+            <button type="button" id="radar-inspect-create-btn" class="btn btn-primary btn-sm" hidden>+ Crear proyecto</button>
+            <button type="button" id="radar-inspect-done-btn" class="btn btn-secondary btn-sm">Cerrar</button>
+          </div>
+        </footer>
+      </div>
+    </dialog>
+
+    <!-- ==================================================================== -->
+    <!-- MODAL 4: VISOR DE ANCLA VISUAL 1080×1920 (<dialog closedby="any">)   -->
+    <!-- ==================================================================== -->
+    <dialog id="visual-anchor-dialog" class="studio-dialog studio-dialog-visual" closedby="any" aria-labelledby="visual-anchor-modal-title">
+      <div class="dialog-shell">
+        <header class="dialog-head">
+          <div class="radar-inspect-head-meta">
+            <span id="visual-anchor-modal-kicker" class="radar-inspect-kicker">Ancla Visual · 1080×1920</span>
+            <h2 id="visual-anchor-modal-title" class="dialog-title">Lámina de referencia</h2>
+          </div>
+          <button type="button" id="close-visual-anchor-btn" class="btn-icon" aria-label="Cerrar vista de ancla" autofocus>✕</button>
+        </header>
+        <div id="visual-anchor-modal-body" class="dialog-body visual-anchor-modal-body"></div>
+        <footer class="dialog-foot visual-anchor-modal-foot">
+          <div class="visual-anchor-modal-nav">
+            <button type="button" id="visual-anchor-prev-btn" class="btn btn-ghost btn-sm">← Anterior</button>
+            <button type="button" id="visual-anchor-next-btn" class="btn btn-ghost btn-sm">Siguiente →</button>
+          </div>
+          <div class="radar-inspect-foot-actions">
+            <a id="visual-anchor-open-raw-link" class="btn btn-ghost btn-sm" href="#" target="_blank" rel="noopener noreferrer">Abrir PNG 1080×1920 ↗</a>
+            <button type="button" id="visual-anchor-jump-primitive-btn" class="btn btn-secondary btn-sm" hidden>Ver primitiva →</button>
+            <button type="button" id="visual-anchor-done-btn" class="btn btn-primary btn-sm">Cerrar</button>
+          </div>
+        </footer>
+      </div>
+    </dialog>
+
+  </div>
+
+  <script src="/app.js" type="module"></script>
+  <script src="/factory-canvas/index.js" type="module"></script>
+</body>
+</html>

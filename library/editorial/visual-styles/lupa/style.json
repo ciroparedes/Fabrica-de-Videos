@@ -1,0 +1,63 @@
+{
+  "id": "lupa",
+  "name": "Lupa · Ciencia ilustrada",
+  "identity": "Divulgación ilustrada en tinta y semitono. La primera frase y la primera acción cuentan el mismo suceso. Si la contradicción ya se ve, Ciro pregunta. Si cuesta verla, sigue la pista contigo hasta que surja la duda. Una respuesta descubre la siguiente dificultad. Mantén al protagonista durante varias frases. Antes de cambiar de ejemplo, haz visible qué falta explicar. En una analogía identifica qué representa cada parte y dónde termina la semejanza. Ciro participa en el hallazgo. Al volver a la pista inicial podemos explicar qué la produjo.",
+  "palette": {
+    "noche": "#0B0D12",
+    "sombra": "#161824",
+    "papel": "#F1ECE2",
+    "blanco": "#FCFAF4",
+    "cobalto": "#303FF4",
+    "profundo": "#11184E",
+    "azul": "#4080FF",
+    "bermellon": "#EF3B24",
+    "lima": "#D5FD2C",
+    "turquesa": "#11AB96"
+  },
+  "typography": "Archivo Black en versales gruesas para la voz, Space Mono Bold para cotas, contadores y unidades junto al objeto. Texto crema sobre fondo oscuro, tinta sobre claro. El bermellón distingue una palabra decisiva. El lima relaciona una medida con aquello que cambia.",
+  "materials": "Contornos limpios, masas de color recortadas, siluetas expresivas con piezas articuladas, brillos de tinta y sombras de contacto. Las marcas de medición nacen de la acción.",
+  "lighting": "Fondo carbón con luz radial muy suave. Un azul cobalto profundo o un papel claro separan un experimento, otro medio o un recuerdo. La silueta conserva su color al cambiar de escala.",
+  "texture": "Semitono de puntos diagonales recortado dentro de cada figura. Los puntos crecen hacia el lado en sombra y acompañan la articulación. Trama tenue y viñeta en el fondo.",
+  "motion": "Anima la causa, el contacto y la respuesta con peso, flexión e inercia. Deja una huella que el siguiente plano pueda usar. Sigue al sujeto en profundidad hasta revelar una sección, un obstáculo o un cambio de escala. Su recorrido puede dibujar la gráfica. Para ideas abstractas, conserva el avance útil de un intento al probar el siguiente. Deja ver qué condición cambió y cómo alteró el resultado. Una cifra mide lo que acabamos de ver. Descarta planos de iconos intercambiables, desplazamientos de recortes y acercamientos sin hallazgo.",
+  "sound": "Voz cercana de Ciro. Alterna el relato fluido con réplicas cortas. Deja oír el cambio antes de explicarlo. El roce crece con el esfuerzo, el ataque coincide con el contacto y el eco revela el espacio. El sonido del sujeto permite reconocerlo al cambiar de escala. Piano espaciado, graves cálidos y cuerdas discretas sostienen la duda. Despeja el instante del hallazgo.",
+  "musicAllowed": true,
+  "presenterBackdrop": {
+    "mode": "dark-lupa-matte",
+    "colorName": "matte midnight ink",
+    "colorHex": "#0B0D12",
+    "accentHex": "#4080FF",
+    "maxBackdropLuma": 0.12,
+    "promptEn": "Uniform seamless matte midnight ink (#0B0D12) studio backdrop. Soft neutral front light preserves natural skin color and clear eyes behind the glasses. A restrained silver edge light separates the dark shirt, hair, shoulders and hands from the backdrop. Keep all highlights on the presenter and the background uniformly dark."
+  },
+  "captionTreatment": "lupa",
+  "techniqueHints": [{"id": "tinta-lupa", "version": 2}],
+  "variations": "Una pista puede convertirse en medida, una resistencia puede descubrir un mecanismo y un intento incompleto puede alimentar otro. Elige lo que corresponda al caso. Prueba el plano sin rótulos y sin presentador. Al entrar Ciro sigue la acción con la mirada o el gesto. Al salir, deja visible el cambio.",
+  "fonts": [
+    {
+      "family": "Archivo Black",
+      "alias": "LupaArchivo",
+      "role": "display",
+      "file": "ArchivoBlack-Regular.ttf",
+      "weight": "400",
+      "style": "normal",
+      "license": "OFL-1.1",
+      "licenseFile": "ArchivoBlack-OFL.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivoblack/ArchivoBlack-Regular.ttf",
+      "bytes": 90988,
+      "sha256": "dd9a89a019b4849f66ab75455fe7bdf931311042cbb0f0f97acc061539703180"
+    },
+    {
+      "family": "Space Mono",
+      "alias": "LupaMono",
+      "role": "mono",
+      "file": "SpaceMono-Bold.ttf",
+      "weight": "700",
+      "style": "normal",
+      "license": "OFL-1.1",
+      "licenseFile": "SpaceMono-OFL.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/spacemono/SpaceMono-Bold.ttf",
+      "bytes": 98232,
+      "sha256": "405e73d41afb7e5906efce206a326af5c956f38e255f35421c260e861e599c59"
+    }
+  ]
+}

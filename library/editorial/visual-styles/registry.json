@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "visual-styles-registry-1",
+  "styles": [
+    {
+      "id": "obsidian-fable",
+      "name": "Obsidian · Fábula Vectorial"
+    },
+    {
+      "id": "dada",
+      "name": "Dada · Collage Editorial"
+    },
+    {
+      "id": "relieve",
+      "name": "Relieve · Cine Editorial 3D"
+    },
+    {
+      "id": "lupa",
+      "name": "Lupa · Ciencia ilustrada",
+      "version": 2
+    }
+  ],
+  "defaultStyle": "lupa"
+}

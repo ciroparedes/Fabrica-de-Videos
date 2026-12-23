@@ -1,0 +1,29 @@
+{
+  "name": "estudio-postproduccion",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test:assets": "node --test tests/*.test.mjs",
+    "test:base": "npm run test:assets && cd ../.. && python3 -B -m unittest discover -s packages/production -p \"test_python*.py\"",
+    "test": "npm run test:assets && npm run typecheck && cd ../.. && python3 -B -m unittest discover -s packages/production -p \"test_*.py\""
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.2.1",
+    "matter-js": "0.20.0",
+    "three": "0.170.0"
+  },
+  "devDependencies": {
+    "@remotion/bundler": "4.0.530",
+    "@remotion/renderer": "4.0.530",
+    "@types/node": "26.6.3",
+    "@types/react": "19.2.7",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.530",
+    "typescript": "5.9.3"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

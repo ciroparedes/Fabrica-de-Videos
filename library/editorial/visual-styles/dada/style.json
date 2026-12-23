@@ -1,0 +1,123 @@
+{
+  "id": "dada",
+  "name": "Dada · Collage Editorial",
+  "subtitle": "Collage físico de prensa rasgada, tipografía ransom-note y cinética slap-down inspirada en Höch, Arp y Tzara",
+  "palette": {
+    "paper": "#E7DDC8",
+    "news": "#F3ECDD",
+    "kraft": "#C5A070",
+    "ink": "#16130F",
+    "red": "#D3261C",
+    "ochre": "#D9A72B",
+    "pink": "#E2B19D",
+    "photo": "#DCD6C8",
+    "blue": "#2F4E8C"
+  },
+  "typography": {
+    "display": "Abril Fatface / Anton / Archivo Black / Rye / Archivo Black / UnifrakturMaguntia",
+    "typewriter": "Special Elite",
+    "mono": "Geist Mono"
+  },
+  "fonts": [
+    {
+      "family": "Abril Fatface",
+      "alias": "DadaAbril",
+      "role": "display-fatface",
+      "file": "AbrilFatface-Regular.ttf",
+      "weight": "400",
+      "style": "normal",
+      "license": "OFL-1.1",
+      "licenseFile": "OFL.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/abrilfatface/AbrilFatface-Regular.ttf",
+      "bytes": 67364,
+      "sha256": "5971d4a3758a922a9fedc7f6fb825a96341a2e718c45a4b2c9a6b417c8c4dbe9"
+    },
+    {
+      "family": "Anton",
+      "alias": "DadaAnton",
+      "role": "display-condensed",
+      "file": "Anton-Regular.ttf",
+      "weight": "400",
+      "style": "normal",
+      "license": "OFL-1.1",
+      "licenseFile": "OFL.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/anton/Anton-Regular.ttf",
+      "bytes": 170812,
+      "sha256": "a4ba3a92350ebb031da0cb47630ac49eb265082ca1bc0450442f4a83ab947cab"
+    },
+    {
+      "family": "Archivo Black",
+      "alias": "DadaArchivo",
+      "role": "display-grotesk",
+      "file": "ArchivoBlack-Regular.ttf",
+      "weight": "400",
+      "style": "normal",
+      "license": "OFL-1.1",
+      "licenseFile": "OFL.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/archivoblack/ArchivoBlack-Regular.ttf",
+      "bytes": 90988,
+      "sha256": "dd9a89a019b4849f66ab75455fe7bdf931311042cbb0f0f97acc061539703180"
+    },
+    {
+      "family": "Rye",
+      "alias": "DadaRye",
+      "role": "display-woodblock",
+      "file": "Rye-Regular.ttf",
+      "weight": "400",
+      "style": "normal",
+      "license": "OFL-1.1",
+      "licenseFile": "OFL.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/rye/Rye-Regular.ttf",
+      "bytes": 183244,
+      "sha256": "b7edee5e615ae1b6b07e9d030c1309152bf3672a0e8a2a46293e273730f5adba"
+    },
+    {
+      "family": "Special Elite",
+      "alias": "DadaType",
+      "role": "typewriter-press",
+      "file": "SpecialElite-Regular.ttf",
+      "weight": "400",
+      "style": "normal",
+      "license": "Apache-2.0",
+      "licenseFile": "LICENSE-APACHE.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/main/apache/specialelite/SpecialElite-Regular.ttf",
+      "bytes": 166180,
+      "sha256": "a776fcb4ceb8bdf03e2967688ebdad42680de5b91a7e62c17e718ae212d14bc4"
+    },
+    {
+      "family": "UnifrakturMaguntia",
+      "alias": "DadaFraktur",
+      "role": "display-blackletter",
+      "file": "UnifrakturMaguntia-Book.ttf",
+      "weight": "400",
+      "style": "normal",
+      "license": "OFL-1.1",
+      "licenseFile": "OFL.txt",
+      "sourceUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/unifrakturmaguntia/UnifrakturMaguntia-Book.ttf",
+      "bytes": 88508,
+      "sha256": "d64afc0547059dd2e4a78da48bda0aba0a9901be58c7f8c201a8b2b6b4492cc8"
+    }
+  ],
+  "presenterBackdrop": {
+    "mode": "dark-matte-warm",
+    "colorName": "dark matte warm charcoal-espresso studio",
+    "colorHex": "#1A1512",
+    "accentHex": "#8B6220",
+    "maxBackdropLuma": 0.16,
+    "forbidLightOrWhiteBackdrop": true,
+    "promptEn": "Dark matte charcoal-espresso (#1A1512) seamless studio backdrop with very subtle deep warm amber-bronze (#6B4B1A) vignette falloff behind the shoulders (strictly dark low-key background, NEVER white, cream, or bright backdrop). Soft neutral-warm frontal key light flattering natural skin tone and glasses without harsh glare, plus clean subtle warm rim light on hair and shoulders so the black t-shirt separates cleanly from the dark studio backdrop.",
+    "cssFilter": "sepia(0.05) saturate(0.95) contrast(1.03)"
+  },
+  "captionTreatment": "dada-cutout",
+  "presenterTreatment": "paper",
+  "techniqueHints": [
+    {
+      "id": "movimiento-vectorial",
+      "version": 1
+    }
+  ],
+  "sound": "Papel, texturas físicas y cortes rítmicos",
+  "identity": "Collage editorial de prensa recortada, fotografía impresa y letras de distintos tipos sobre papel marfil. La tinta, la trama y los bordes rasgados conservan su textura entre planos.",
+  "motion": "El peso y la rigidez de cada recorte determinan la flexión del papel, la sombra, la velocidad de caída y la recuperación tras un contacto.",
+  "musicAllowed": false
+}

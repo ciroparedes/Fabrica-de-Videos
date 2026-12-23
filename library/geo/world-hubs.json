@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "license": "CC0-1.0",
+  "hubs": [
+    {
+      "id": "san-francisco",
+      "name": "San Francisco",
+      "country": "USA",
+      "lon": -122.4194,
+      "lat": 37.7749
+    },
+    {
+      "id": "seattle",
+      "name": "Seattle",
+      "country": "USA",
+      "lon": -122.3321,
+      "lat": 47.6062
+    },
+    {
+      "id": "austin",
+      "name": "Austin",
+      "country": "USA",
+      "lon": -97.7431,
+      "lat": 30.2672
+    },
+    {
+      "id": "new-york",
+      "name": "New York",
+      "country": "USA",
+      "lon": -74.006,
+      "lat": 40.7128
+    },
+    {
+      "id": "washington",
+      "name": "Washington D.C.",
+      "country": "USA",
+      "lon": -77.0369,
+      "lat": 38.9072
+    },
+    {
+      "id": "beijing",
+      "name": "Beijing",
+      "country": "CHN",
+      "lon": 116.4074,
+      "lat": 39.9042
+    },
+    {
+      "id": "hangzhou",
+      "name": "Hangzhou",
+      "country": "CHN",
+      "lon": 120.1551,
+      "lat": 30.2741
+    },
+    {
+      "id": "shanghai",
+      "name": "Shanghai",
+      "country": "CHN",
+      "lon": 121.4737,
+      "lat": 31.2304
+    },
+    {
+      "id": "shenzhen",
+      "name": "Shenzhen",
+      "country": "CHN",
+      "lon": 114.0579,
+      "lat": 22.5431
+    },
+    {
+      "id": "taipei",
+      "name": "Taipei",
+      "country": "TWN",
+      "lon": 121.5654,
+      "lat": 25.033
+    },
+    {
+      "id": "tokyo",
+      "name": "Tokyo",
+      "country": "JPN",
+      "lon": 139.6917,
+      "lat": 35.6895
+    },
+    {
+      "id": "seoul",
+      "name": "Seoul",
+      "country": "KOR",
+      "lon": 126.978,
+      "lat": 37.5665
+    },
+    {
+      "id": "singapore",
+      "name": "Singapore",
+      "country": "SGP",
+      "lon": 103.8198,
+      "lat": 1.3521
+    },
+    {
+      "id": "bangalore",
+      "name": "Bangalore",
+      "country": "IND",
+      "lon": 77.5946,
+      "lat": 12.9716
+    },
+    {
+      "id": "london",
+      "name": "London",
+      "country": "GBR",
+      "lon": -0.1276,
+      "lat": 51.5072
+    },
+    {
+      "id": "paris",
+      "name": "Paris",
+      "country": "FRA",
+      "lon": 2.3522,
+      "lat": 48.8566
+    },
+    {
+      "id": "berlin",
+      "name": "Berlin",
+      "country": "DEU",
+      "lon": 13.405,
+      "lat": 52.52
+    },
+    {
+      "id": "madrid",
+      "name": "Madrid",
+      "country": "ESP",
+      "lon": -3.7038,
+      "lat": 40.4168
+    },
+    {
+      "id": "zurich",
+      "name": "Zurich",
+      "country": "CHE",
+      "lon": 8.5417,
+      "lat": 47.3769
+    },
+    {
+      "id": "tel-aviv",
+      "name": "Tel Aviv",
+      "country": "ISR",
+      "lon": 34.7818,
+      "lat": 32.0853
+    },
+    {
+      "id": "toronto",
+      "name": "Toronto",
+      "country": "CAN",
+      "lon": -79.3832,
+      "lat": 43.6532
+    },
+    {
+      "id": "mexico-city",
+      "name": "Ciudad de México",
+      "country": "MEX",
+      "lon": -99.1332,
+      "lat": 19.4326
+    },
+    {
+      "id": "bogota",
+      "name": "Bogotá",
+      "country": "COL",
+      "lon": -74.0721,
+      "lat": 4.711
+    },
+    {
+      "id": "lima",
+      "name": "Lima",
+      "country": "PER",
+      "lon": -77.0428,
+      "lat": -12.0464
+    },
+    {
+      "id": "santiago",
+      "name": "Santiago",
+      "country": "CHL",
+      "lon": -70.6693,
+      "lat": -33.4489
+    },
+    {
+      "id": "buenos-aires",
+      "name": "Buenos Aires",
+      "country": "ARG",
+      "lon": -58.3816,
+      "lat": -34.6037
+    },
+    {
+      "id": "sao-paulo",
+      "name": "São Paulo",
+      "country": "BRA",
+      "lon": -46.6333,
+      "lat": -23.5505
+    },
+    {
+      "id": "sydney",
+      "name": "Sydney",
+      "country": "AUS",
+      "lon": 151.2093,
+      "lat": -33.8688
+    }
+  ]
+}

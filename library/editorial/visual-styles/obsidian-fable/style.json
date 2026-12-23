@@ -1,0 +1,85 @@
+{
+  "id": "obsidian-fable",
+  "name": "Obsidian · Fábula Vectorial",
+  "subtitle": "Siluetas vectoriales, profundidad obsidiana, luz cálida y acentos carmesí",
+  "palette": {
+    "void": "#000000",
+    "grid": "#020305",
+    "crimsonBg": "#060103",
+    "dossier": "#000000",
+    "chalk": "#F5F7FA",
+    "muted": "#94A3B8",
+    "gold": "#FACC15",
+    "crimson": "#EF233C",
+    "emerald": "#22C55E"
+  },
+  "typography": {
+    "display": "Space Grotesk (400–700, sentence-case y cifras monumentales)",
+    "body": "Plus Jakarta Sans (400–700, tarjetas documentales y citas)",
+    "mono": "Geist Mono (400–700, coordenadas, métricas, fechas y terminales)"
+  },
+  "fonts": [
+    {
+      "family": "Space Grotesk",
+      "alias": "ObsidianGrotesk",
+      "role": "display-geometric",
+      "file": "space-grotesk.ttf",
+      "weight": "300 700",
+      "style": "normal",
+      "license": "OFL-1.1",
+      "licenseFile": "OFL.txt",
+      "sourceUrl": "local://library/fonts/space-grotesk.ttf",
+      "bytes": 136676,
+      "sha256": "acad6de1fc93436f5c0f1f4137751ef04f1aea3063e7036535970ffcfbd79f72"
+    },
+    {
+      "family": "Plus Jakarta Sans",
+      "alias": "ObsidianSans",
+      "role": "body-editorial",
+      "file": "plus-jakarta-sans.ttf",
+      "weight": "200 800",
+      "style": "normal",
+      "license": "OFL-1.1",
+      "licenseFile": "OFL.txt",
+      "sourceUrl": "local://library/fonts/plus-jakarta-sans.ttf",
+      "bytes": 176288,
+      "sha256": "89b3fb38aa0d275d7a731d0d817a4f1622b316b4d7fbdedcf02ee9099ff68bc8"
+    },
+    {
+      "family": "Geist Mono",
+      "alias": "ObsidianMono",
+      "role": "mono-telemetry",
+      "file": "geist-mono.woff2",
+      "weight": "100 900",
+      "style": "normal",
+      "license": "OFL-1.1",
+      "licenseFile": "OFL.txt",
+      "sourceUrl": "local://library/fonts/geist-mono.woff2",
+      "bytes": 71272,
+      "sha256": "cf5bf55f69e043b1ecf04b0719119b7298e94add67ebcaa709a925b945b46b25"
+    }
+  ],
+  "presenterBackdrop": {
+    "mode": "dark-obsidian-matte",
+    "colorName": "dark obsidian matte architectural studio",
+    "colorHex": "#08090C",
+    "accentHex": "#FACC15",
+    "maxBackdropLuma": 0.12,
+    "forbidLightOrWhiteBackdrop": true,
+    "promptEn": "Deep matte obsidian-black (#08090C) seamless studio backdrop with clean minimal falloff and zero bright areas (strictly dark low-key background, NEVER white, cream, beige, or colorful glowing backdrop). Crisp neutral frontal key light flattering natural skin tone and glasses without glare, paired with a clean cool-silver (#CBD5E1) rim light outlining hair and shoulders so the dark silhouette separates effortlessly for cutout-bust compositing over obsidian stages.",
+    "cssFilter": "contrast(1.05) saturate(0.92) brightness(0.98)"
+  },
+  "captionTreatment": "editorial-bar",
+  "techniqueHints": [{"id": "movimiento-vectorial", "version": 1}, {"id": "resonancia-modal", "version": 1}],
+  "references": {
+    "motionProfile": "references/motion-profile.json"
+  },
+  "sound": "Espacio, resonancias de materiales y silencios de tensión",
+  "identity": "Fábula vectorial sobre negro obsidiana. Las siluetas se reconocen a primera vista por sus proporciones, la precisión de las curvas y los detalles interiores que distinguen al sujeto.",
+  "materials": "Un mismo trazo de luz se difunde sobre una superficie rugosa, se concentra en un borde pulido o atraviesa capas translúcidas. La forma de los reflejos revela el material.",
+  "lighting": "La luz cálida modela el volumen. Los contraluces, las sombras de contacto y los degradados selectivos separan los planos en la oscuridad. El carmesí expresa tensión.",
+  "texture": "La textura sigue el relieve de cada superficie. El contraste entre zonas lisas y detalles finos da profundidad incluso a una forma sencilla.",
+  "variations": "El tratamiento puede ser documental, cinematográfico, abstracto o minimalista. La gráfica vectorial puede sostener la escena o integrarse con fotografía, video, material de archivo y 3D.",
+  "motion": "Los cambios de escala y el movimiento de cámara revelan relaciones. La acción tiene anticipación, contacto y respuesta, con inercia y resonancia propias de cada material.",
+  "musicAllowed": true
+}

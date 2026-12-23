@@ -1,0 +1,13 @@
+{
+  "id": "relieve",
+  "name": "Relieve · Cine Editorial 3D",
+  "palette": "Esmalte petróleo #163843 en las sombras, latón #BE9151 y marfil bajo luz fría. La laca bermellón #D64C36 y la luz ámbar #FFCC72 atraen la mirada hacia el cambio decisivo.",
+  "typography": "Tipografía de alto contraste, cifras de ancho uniforme y escalas legibles en móvil. En gráficos tridimensionales, conserva la proporción de los datos y un eje de comparación claro.",
+  "motion": "El movimiento tiene peso. Una fuerza deja huella en la materia, desde la flexión de una lámina hasta la propagación de una fractura. Una forma, una dirección o una trayectoria pueden conectar planos de escalas distintas.",
+  "sound": "Metal que resuena, fricción seca y vibración grave. La distancia, el ataque y la cola del sonido siguen al material y al espacio. La música original y el silencio pueden tender un puente entre planos y dejar respirar la voz.",
+  "musicAllowed": true,
+  "presenterTreatment": "metal",
+  "techniqueHints": [{"id": "miniaturas-3d", "version": 1}],
+  "identity": "Cine tridimensional de metal esmaltado. La luz rasante revela el relieve bajo la laca, los reflejos se desplazan con la cámara y las marcas de uso permanecen en la superficie. El contraste entre zonas oscuras y bordes luminosos modela el volumen.",
+  "variations": "El tema determina escala, técnica, ritmo y presencia de personajes. Un documental para adultos puede combinar gráficos en 3D, documentos y retratos estáticos de archivo con identidad, procedencia y derechos de uso verificados. El motor de miniaturas es opcional."
+}

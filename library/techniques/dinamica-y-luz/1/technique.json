@@ -1,0 +1,20 @@
+{
+  "id": "dinamica-y-luz",
+  "version": 1,
+  "origin": "bundled",
+  "name": "Dinámica y luz",
+  "summary": "Vuelo y rebotes, contactos sincronizados con audio, inercia, lente, luz y partículas en JavaScript.",
+  "styles": [
+    "dada",
+    "obsidian-fable",
+    "relieve",
+    "free",
+    "reference"
+  ],
+  "files": {
+    "README.md": "18128fc79128b80eca60322c5078c79f6f4ef2d9a4752b18d1dba197c9287069",
+    "dinamica.cjs": "0698288c80aa2ab43281d45c15394717d6bf70180eab0639fd035e949f489b33"
+  },
+  "sourceHash": "0698288c80aa2ab43281d45c15394717d6bf70180eab0639fd035e949f489b33",
+  "sha256": "9ab1bf8afec75dac4ae930235609887619921bfa37c4bea1f4b7d2ef5a36a2a1"
+}

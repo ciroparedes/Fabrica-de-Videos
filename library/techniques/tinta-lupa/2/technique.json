@@ -1,0 +1,16 @@
+{
+  "id": "tinta-lupa",
+  "version": 2,
+  "origin": "bundled",
+  "name": "Tinta y movimiento de Lupa",
+  "summary": "Cámara ligada al sujeto, propagación de un efecto y relevo entre acciones que conservan su avance. Cuerpos articulados, rastros, medición, ampliación y semitono con Skia a tiempo absoluto.",
+  "styles": [
+    "lupa"
+  ],
+  "files": {
+    "README.md": "fbc5da277920f3a3968483bc6fdac06ce5c84f1c1d5573e66c152d9d8bc09251",
+    "tinta.py": "4c16b682e6e3660cc80b8fed765ab6758582141cd0b4ba7984c556191055d259"
+  },
+  "sourceHash": "4c16b682e6e3660cc80b8fed765ab6758582141cd0b4ba7984c556191055d259",
+  "sha256": "12caaa8efe4c7a7a6855a0554c3b6c32a3de9ef468c2f575a0509bd6c2451c75"
+}

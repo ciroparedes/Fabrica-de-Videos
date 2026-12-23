@@ -1,0 +1,15 @@
+{
+  "fields": [
+    "name", "identity", "palette", "typography", "materials", "lighting", "texture",
+    "motion", "sound", "musicAllowed", "variations", "captionTreatment",
+    "presenterTreatment", "techniqueHints"
+  ],
+  "presenterTreatments": ["paper", "metal", "neutral"],
+  "stagingKeys": [
+    "safeZones", "safeArea", "margins", "margin", "padding", "bounds", "position", "positions",
+    "anchor", "layout", "composition", "framing", "camera", "cameraLimits", "zoomRange",
+    "camera3DYawDeg", "camera3DPitchDeg", "extraPaddingPx", "cameraZoomHeadroomPct",
+    "tiltedElementMarginPx", "forbidPresenterOverlap", "pureBlackNegativeSpacePct",
+    "maxFocalSubjectsPerBeat", "canvasWordsBudget", "pacing", "transitions", "motionProfile"
+  ]
+}

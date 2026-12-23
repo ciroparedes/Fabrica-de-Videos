@@ -1,0 +1,18 @@
+{
+  "id": "camara-y-trayectoria",
+  "version": 1,
+  "origin": "bundled",
+  "name": "Cámara y trayectoria",
+  "summary": "Proyecta geometría rígida en perspectiva u ortográfica. Conserva el reloj de la trayectoria entre ángulos y permite señalar repeticiones explícitas. JavaScript sin dependencias.",
+  "styles": [
+    "dada",
+    "obsidian-fable",
+    "relieve"
+  ],
+  "files": {
+    "README.md": "d64ece4af49593e00f97accd30f1d84c0cc8be02947931687a4a4ff9ceab2d5f",
+    "camara.cjs": "03c0181d8ace9b895ccf7c736687ce2900260aa55dc40c44d9c96b214bafddba"
+  },
+  "sourceHash": "584f5139f069aeefec9b2357745584ee6b70a762d940a40cc544d71928e70f35",
+  "sha256": "0e88e97672255ef8a7790c1b41d559a26a2473612ebf4151275b83f4935b8383"
+}

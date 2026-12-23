@@ -1,0 +1,18 @@
+{
+  "id": "miniaturas-3d",
+  "version": 1,
+  "origin": "bundled",
+  "name": "Miniaturas 3D",
+  "summary": "Renderizador 3D de CPU en C++17 con Clang. Geometría, materiales de esmalte y metal, cámara, foco, iluminación y sombras. Salida RGB24 para FFmpeg.",
+  "styles": [
+    "relieve"
+  ],
+  "files": {
+    "README.md": "a6eec9fcdd5067aa65ef844390498771459205fe9ab642da239c4d195e3802a1",
+    "miniaturas.hpp": "57af47cbdddc559a6912224c5ae45c95dc2b05b02b9dd776700e292dfed85579",
+    "sonido.py": "e1d8e9bc40d4a1725e1816a325ee5b7f8c1483f26a58fd1c50cc8cf5f672a754"
+  },
+  "sourceHash": "8246b4b9475afecc75d88cc501d39a9fbdd2d79564f3ddbfb6fd021e4dbdc68f",
+  "sourceCodeHash": "6ce7189bc532d829fb5035de36fefb6166a459d77fc2fa9415908b4c48525298",
+  "sha256": "6d6554cea4e1c8bd00bb74121c12aa8a820239654fcb0c5037bc9382286efbcd"
+}

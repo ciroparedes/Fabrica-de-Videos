@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "studio-technical-1",
+  "source": {
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "kind": "audio",
+    "durationMs": 12000
+  },
+  "timing": {
+    "unit": "milliseconds",
+    "origin": "start_of_media"
+  },
+  "language": "es",
+  "words": [
+    {
+      "id": "w1-1",
+      "text": "Una",
+      "startMs": 500,
+      "endMs": 800
+    },
+    {
+      "id": "w1-2",
+      "text": "luz",
+      "startMs": 900,
+      "endMs": 1200
+    },
+    {
+      "id": "w1-3",
+      "text": "cruza",
+      "startMs": 1300,
+      "endMs": 1600
+    },
+    {
+      "id": "w1-4",
+      "text": "la",
+      "startMs": 1700,
+      "endMs": 2000
+    },
+    {
+      "id": "w1-5",
+      "text": "mesa.",
+      "startMs": 2100,
+      "endMs": 2400
+    },
+    {
+      "id": "w2-1",
+      "text": "El",
+      "startMs": 4400,
+      "endMs": 4700
+    },
+    {
+      "id": "w2-2",
+      "text": "papel",
+      "startMs": 4800,
+      "endMs": 5100
+    },
+    {
+      "id": "w2-3",
+      "text": "refleja",
+      "startMs": 5200,
+      "endMs": 5500
+    },
+    {
+      "id": "w2-4",
+      "text": "la",
+      "startMs": 5600,
+      "endMs": 5900
+    },
+    {
+      "id": "w2-5",
+      "text": "luz.",
+      "startMs": 6000,
+      "endMs": 6300
+    },
+    {
+      "id": "w2-6",
+      "text": "La",
+      "startMs": 6400,
+      "endMs": 6700
+    },
+    {
+      "id": "w2-7",
+      "text": "sombra",
+      "startMs": 6800,
+      "endMs": 7100
+    },
+    {
+      "id": "w2-8",
+      "text": "cambia",
+      "startMs": 7200,
+      "endMs": 7500
+    },
+    {
+      "id": "w2-9",
+      "text": "cuando",
+      "startMs": 7600,
+      "endMs": 7900
+    },
+    {
+      "id": "w3-1",
+      "text": "movemos",
+      "startMs": 9400,
+      "endMs": 9700
+    },
+    {
+      "id": "w3-2",
+      "text": "la",
+      "startMs": 9800,
+      "endMs": 10100
+    },
+    {
+      "id": "w3-3",
+      "text": "lámpara",
+      "startMs": 10200,
+      "endMs": 10500
+    },
+    {
+      "id": "w3-4",
+      "text": "hacia",
+      "startMs": 10600,
+      "endMs": 10900
+    },
+    {
+      "id": "w3-5",
+      "text": "arriba.",
+      "startMs": 11000,
+      "endMs": 11300
+    }
+  ],
+  "segments": [
+    {
+      "id": "s1",
+      "firstWordId": "w1-1",
+      "lastWordId": "w1-5"
+    },
+    {
+      "id": "s2",
+      "firstWordId": "w2-1",
+      "lastWordId": "w2-9"
+    },
+    {
+      "id": "s3",
+      "firstWordId": "w3-1",
+      "lastWordId": "w3-5"
+    }
+  ],
+  "visual": {
+    "hasPresenter": false,
+    "hasBurnedInCaptions": false,
+    "shots": []
+  }
+}

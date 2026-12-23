@@ -1,0 +1,19 @@
+{
+  "name": "fabrica-de-videos",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "fabrica": "node scripts/fabrica.mjs",
+    "start": "node scripts/fabrica.mjs studio",
+    "test": "node --test --test-concurrency=1 tests/*.test.cjs && npm run test:python",
+    "test:python": "python3 -B -m unittest discover -s tests -p \"*_test.py\"",
+    "test:studio": "npm --prefix apps/studio test",
+    "test:engine": "npm --prefix packages/postproduccion test",
+    "test:base": "npm test && npm run test:studio && npm --prefix packages/postproduccion run test:base",
+    "test:all": "npm test && npm run test:studio && npm run test:engine"
+  }
+}

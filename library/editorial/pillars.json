@@ -1,0 +1,90 @@
+{
+  "schemaVersion": "editorial-pillars-1",
+  "rotationPolicy": {
+    "avoidSamePillarConsecutively": true,
+    "lookbackWindow": 4,
+    "preferLeastRecent": true
+  },
+  "pillars": [
+    {
+      "id": "dev-automatizacion",
+      "name": "Agentes, Codex, Skills y RAG",
+      "description": "Uso real de agentes de IA (ChatGPT, Codex, MCP) y fundamentos técnicos clave: skills de IA, contexto (context window / context engineering), RAG, embeddings y tool calling explicados en sencillo.",
+      "weight": 1.0,
+      "researchAngles": [
+        "cómo funcionan realmente por debajo skills de IA, contexto, RAG, MCP, embeddings y tool calling",
+        "uso práctico de agentes de IA como Codex y ChatGPT en proyectos reales (sin tutoriales de Claude Cowork)",
+        "errores frecuentes al diseñar contexto, prompts o pipelines RAG y cómo resolverlos"
+      ],
+      "sourceSeeds": [
+        "documentación oficial de OpenAI (ChatGPT, Codex), Anthropic, Google DeepMind y MCP",
+        "blogs de ingeniería (OpenAI, Anthropic, Cloudflare, Vercel, GitHub, IBM Technology)",
+        "repositorios abiertos y discusiones técnicas verificables de agentes, skills y RAG"
+      ]
+    },
+    {
+      "id": "tendencias-noticias",
+      "name": "Modelos de IA y Big Tech",
+      "description": "Lanzamientos, comparativas y guerra de modelos entre OpenAI (ChatGPT), Anthropic (Claude), Google (Gemini/DeepMind), DeepSeek, Meta y NVIDIA: qué cambia de verdad y qué es humo.",
+      "weight": 1.0,
+      "researchAngles": [
+        "desmenuzar un modelo o lanzamiento nuevo separando marketing de capacidad técnica real",
+        "comparativas prácticas entre modelos de OpenAI, Anthropic, Google y modelos open-weight",
+        "benchmarks reales, cambios de plataforma y nuevas capacidades de razonamiento o multimodalidad"
+      ],
+      "sourceSeeds": [
+        "anuncios oficiales de OpenAI, Anthropic, Google DeepMind, Meta AI y DeepSeek",
+        "benchmarks independientes y changelogs verificables",
+        "análisis técnico especializado en IA (AI Explained, Simon Willison, Andrej Karpathy)"
+      ]
+    },
+    {
+      "id": "ia-vida-trabajo",
+      "name": "IA práctica: trabajo y estudio",
+      "description": "Cómo aprovechar ChatGPT, Codex y agentes de IA en archivos reales, trabajo diario y estudio frente a hacerlo manual — utilidad concreta sin humo ni herramientas que no usamos.",
+      "weight": 1.0,
+      "researchAngles": [
+        "contraste directo entre trabajar o estudiar en modo manual vs. con agentes y ChatGPT sobre archivos reales",
+        "flujos reproducibles de productividad, análisis de documentos, estudio y automatización personal",
+        "seguridad práctica, permisos, sandbox y cuándo conviene NO delegar una tarea a la IA"
+      ],
+      "sourceSeeds": [
+        "guías oficiales de ChatGPT, Codex y herramientas locales con MCP",
+        "estudios empíricos de productividad y aprendizaje con IA",
+        "casos reproducibles en trabajo de oficina, análisis de datos y estudio"
+      ]
+    },
+    {
+      "id": "negocios-errores",
+      "name": "Empresas Tech, dinero y fallos",
+      "description": "Negocios, estrategia, data centers, precios de tokens/APIs, caídas masivas y errores públicos de gigantes tecnológicos (OpenAI, Anthropic, Google, NVIDIA, Microsoft, Meta, Adobe).",
+      "weight": 1.0,
+      "researchAngles": [
+        "economía real de la IA: costos de inferencia, GPUs, data centers y precios de modelos",
+        "incidentes documentados, caídas de servidores y fallos públicos de productos tech o chatbots",
+        "batallas estratégicas entre gigantes tecnológicos y por qué algunas apuestas de IA fracasan"
+      ],
+      "sourceSeeds": [
+        "reportes públicos, post-mortems de ingeniería e incidentes verificables",
+        "análisis de negocio tecnológico y métricas reales de adopción",
+        "comunicados oficiales y comparativas transparentes de precios de APIs"
+      ]
+    },
+    {
+      "id": "psicologia-tech",
+      "name": "Curiosidades y aprendizaje en IA",
+      "description": "Curiosidades fascinantes de la IA y la computación, cómo aprenden los modelos (y dónde alucinan) y cómo aprender mejor temas de tecnología e IA sin caer en sesgos ni ilusión de dominio.",
+      "weight": 1.0,
+      "researchAngles": [
+        "curiosidades sorprendentes sobre cómo entrenan, razonan, comprimen información o resuelven problemas los modelos",
+        "por qué un LLM alucina, obedece sesgos (sycophancy) o pierde precisión cuando crece el contexto",
+        "cómo usar IA para aprender de verdad (programación, ciencia, tecnología) sin atrofiar el criterio propio"
+      ],
+      "sourceSeeds": [
+        "papers y demos divulgativas de OpenAI, Anthropic, Google DeepMind, 3Blue1Brown y Two Minute Papers",
+        "estudios de aprendizaje, memoria, razonamiento y seguridad en LLMs",
+        "experimentos reproducibles con modelos modernos"
+      ]
+    }
+  ]
+}

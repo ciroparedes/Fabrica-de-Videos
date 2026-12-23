@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "python": "3.11",
+  "whisperx": "3.8.6",
+  "device": "cpu",
+  "computeType": "int8",
+  "models": {
+    "asr": {
+      "repository": "Systran/faster-whisper-medium",
+      "revision": "08e178d48790749d25932bbc082711ddcfdfbc4f",
+      "directory": "models/asr",
+      "files": {
+        "config.json": {
+          "sha256": "3622a2ddc41ec0e0fd4e68c13c6830f03b90c38d89aaad184de02c8c642cf807",
+          "bytes": 2257
+        },
+        "model.bin": {
+          "sha256": "9b45e1009dcc4ab601eff815b61d80e60ce3fd8c74c1a14f4a282258286b51ae",
+          "bytes": 1527906378
+        },
+        "tokenizer.json": {
+          "sha256": "fb7b63191e9bb045082c79fd742a3106a12c99513ab30df4a0d47fa6cb6fd0ab",
+          "bytes": 2203239
+        },
+        "vocabulary.txt": {
+          "sha256": "34ce3fe1c5041027b3f8d42912270993f986dbc4bb34cf27f951e34a1e453913",
+          "bytes": 459861
+        }
+      }
+    },
+    "alignment": {
+      "repository": "jonatasgrosman/wav2vec2-large-xlsr-53-spanish",
+      "revision": "96d7e9b4e4a78af515a3c6d3cee7c0826045d276",
+      "directory": "models/alignment",
+      "files": {
+        "config.json": {
+          "sha256": "39ffe954848d5161270eef4378a17a538bffeefc310482f409ec099f7fceaa5b",
+          "bytes": 1531
+        },
+        "preprocessor_config.json": {
+          "sha256": "ca5999a45e98bb76ea87a461ba28a23ad32a5bb9f733b8e0f6546ff38b6c612d",
+          "bytes": 262
+        },
+        "pytorch_model.bin": {
+          "sha256": "41c110e55d2eac8c79486ad87dbe8f9527ed034fe087a6adf03c891eeba914c1",
+          "bytes": 1262101911
+        },
+        "special_tokens_map.json": {
+          "sha256": "bb7068de1150661a10b55f9e4b12a0e77af8bf91f5e45e1b58afaf1d0e17f675",
+          "bytes": 85
+        },
+        "vocab.json": {
+          "sha256": "7aea8bcd8ba1c176f12cc96c1e8f45247548f4de3218106f7352e3d833cfafdc",
+          "bytes": 380
+        }
+      }
+    }
+  }
+}
